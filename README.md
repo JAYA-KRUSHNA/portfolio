@@ -21,7 +21,7 @@
 - **Design System & Dark/Light Theme** — CSS variable scale (`Sora` display + `Outfit` body + `JetBrains Mono`), subtle grain/noise texture, ambient gradient mesh, layered glassmorphism, and persisted dark/light toggle respecting `prefers-color-scheme`.
 - **Signature `Ctrl+K` / `Cmd+K` Command Palette** — Keyboard-first quick palette to jump to any section, open any of the 13 project case studies, copy email, toggle themes, or view the resume.
 - **Interactive Three.js Constellation Field** — Mouse-reactive 3D particles with connecting lines, reduced density on mobile, automatic pause on hidden tabs (`visibilitychange`), and `prefers-reduced-motion` compliance.
-- **Cinematic Hero & 3D Profile Card** — Split-text reveal animation, typewriter roles, orbiting tech badges, rotating conic glow ring, `<picture>` WebP portrait, and animated impact counters.
+- **Cinematic Hero & 3D Profile Card** — Split-text reveal animation, typewriter roles, clean 3D portrait card with rotating glow ring, `<picture>` WebP portrait, and animated impact counters.
 - **Scroll-Drawn Experience & Education Timeline** — Vertical progress track that draws on scroll, Infosys Springboard 7.0 impact bullets, and an animated SVG **9.08 CGPA** progress ring.
 - **13 Real Projects & Case-Study Modal** — Spotlight-following cards, segmented category filters, `Featured` / `Most Recent` sort, instant search, and an accessible modal structured as **Problem → Solution → Architecture → Impact** with `Prev` / `Next` navigation and focus trapping.
 - **SEO, Performance & Accessibility** — Canonical URL, Open Graph & Twitter cards (`og-image.png`), JSON-LD `Person` schema, SVG/PNG favicons, deferred scripts, and clean URL-safe `Jaya_Krushna_Resume.pdf`.
