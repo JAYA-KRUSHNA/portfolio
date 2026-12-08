@@ -1,628 +1,820 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jayanthi Jaya Krushna | Full-Stack, AI/ML &amp; Data Science Portfolio</title>
+    <title>Jayanthi Jaya Krushna — Full-Stack, Cloud (AWS) &amp; AI/ML Engineer</title>
     <meta name="description"
-        content="Portfolio of Jayanthi Jaya Krushna — B.Tech CSE (Data Science) undergraduate building production full-stack platforms, MLOps pipelines, and AI-powered systems." />
+        content="Portfolio of Jayanthi Jaya Krushna — CSE (Data Science) undergraduate at RGMCET (9.08 CGPA) building production platforms for 4,000+ users, AWS cloud systems, and LightGBM MLOps pipelines." />
+    <meta name="author" content="Jayanthi Jaya Krushna" />
+    <meta name="theme-color" content="#06060e" id="theme-color-meta" />
+    <link rel="canonical" href="https://jaya-krushna.github.io/portfolio/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jayanthi Jaya Krushna — Full-Stack, AWS &amp; AI/ML Engineer" />
+    <meta property="og:description"
+        content="Production full-stack platforms adopted by 4,000+ users, predictive maintenance MLOps (0.888 AUC-ROC), and 13 open-source projects." />
+    <meta property="og:url" content="https://jaya-krushna.github.io/portfolio/" />
+    <meta property="og:image" content="https://jaya-krushna.github.io/portfolio/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jayanthi Jaya Krushna — Full-Stack, AWS &amp; AI/ML Engineer" />
+    <meta name="twitter:description"
+        content="Production full-stack platforms (4,000+ users), LightGBM MLOps pipelines, and 13 shipped engineering projects." />
+    <meta name="twitter:image" content="https://jaya-krushna.github.io/portfolio/og-image.png" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+    <!-- Fonts: Sora (Display) + Outfit (Body) + JetBrains Mono (Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Prevent theme flash before CSS paints -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('jk-theme');
+                var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+                var theme = saved || (prefersLight ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.getElementById('theme-color-meta');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8ff' : '#06060e');
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Jayanthi Jaya Krushna",
+            "url": "https://jaya-krushna.github.io/portfolio/",
+            "email": "mailto:jayakrushna1622@gmail.com",
+            "jobTitle": "Full-Stack, Cloud (AWS) & AI/ML Engineer",
+            "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "Rajeev Gandhi Memorial College of Engineering and Technology, Nandyal"
+            },
+            "sameAs": [
+                "https://github.com/JAYA-KRUSHNA",
+                "https://linkedin.com/in/jaya-krushna-jayanthi",
+                "https://leetcode.com/u/JAYA_KRUSHNA/",
+                "https://www.codechef.com/users/JAYA_KRUSHNA",
+                "https://www.hackerrank.com/JAYA_KRUSHNA"
+            ]
+        }
+    </script>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Top Scroll Progress -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Three.js 3D Particle Field -->
+    <!-- Subtle Grain & Ambient Mesh -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="ambient-mesh" aria-hidden="true">
+        <span class="mesh-orb mesh-orb-1"></span>
+        <span class="mesh-orb mesh-orb-2"></span>
+        <span class="mesh-orb mesh-orb-3"></span>
+    </div>
+
+    <!-- Three.js Interactive Particle Field -->
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
     <!-- Custom Magnetic Cursor (Desktop Fine Pointer) -->
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+        <span class="cursor-label" id="cursor-label"></span>
+    </div>
 
-    <!-- Boot Loader -->
+    <!-- Preloader -->
     <div class="loader" id="loader" aria-hidden="true">
         <div class="loader-inner">
             <div class="loader-logo">&lt;JK/&gt;</div>
             <div class="loader-bar">
                 <div class="loader-fill" id="loader-fill"></div>
             </div>
-            <p class="loader-text">Loading portfolio...</p>
+            <p class="loader-text">Initializing workspace...</p>
         </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <!-- Sticky Glass Navbar -->
+    <header class="navbar" id="navbar">
         <div class="nav-inner">
-            <a href="#home" class="nav-logo"><span class="logo-bracket">&lt;</span>JK<span class="logo-bracket">/&gt;</span></a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#achievements" class="nav-link">Achievements</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+            <a href="#home" class="nav-logo" aria-label="Jaya Krushna Home">
+                <span class="logo-bracket">&lt;</span>JK<span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
             <div class="nav-actions">
-                <a href="resume.html" class="nav-resume-btn" title="View &amp; Print Resume">
-                    <svg viewBox="0 0 24 24" width="15" height="15">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
+                <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open quick command palette"
+                    title="Quick Navigate (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <kbd>Ctrl K</kbd>
+                </button>
+
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and light theme"
+                    aria-pressed="false" title="Switch theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+
+                <a href="Jaya_Krushna_Resume.pdf" download="Jaya_Krushna_Resume.pdf" class="nav-resume-btn"
+                    title="Download Resume PDF" data-magnetic>
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
                     <span>Resume</span>
                 </a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu"
+                    aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
-    </nav>
+    </header>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge reveal-up">
-                <span class="badge-dot"></span> Open to Software &amp; AI/ML Opportunities
-            </div>
-            <img class="hero-photo-mobile reveal-up" src="profile.jpg" alt="Jayanthi Jaya Krushna" />
-            <h1 class="hero-name reveal-up">
-                <span class="name-line">Jayanthi</span>
-                <span class="name-line gradient-text">Jaya Krushna</span>
-            </h1>
-            <div class="hero-role reveal-up">
-                <span class="role-prefix">I engineer</span>
-                <span class="typed-wrapper">
-                    <span id="typed-text" class="typed-text"></span><span class="cursor-blink">|</span>
-                </span>
-            </div>
-            <p class="hero-desc reveal-up">
-                <strong>CSE (Data Science)</strong> undergraduate at RGMCET (<strong>9.08 CGPA</strong>) with a strong
-                foundation in <strong>Java</strong>, <strong>Machine Learning</strong>, and <strong>DSA</strong>.
-                Shipped production platforms adopted by <strong>4,000+ users</strong>, end-to-end MLOps pipelines, and
-                constraint-based AI engines.
-            </p>
-            <div class="hero-cta reveal-up">
-                <a href="#projects" class="btn btn-primary">
-                    <span>Explore 13 Projects</span>
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                </a>
-                <a href="resume.html" class="btn btn-ghost">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
-                    </svg>
-                    <span>View Resume</span>
-                </a>
-                <a href="#contact" class="btn btn-outline">Get In Touch</a>
-            </div>
-            <div class="hero-stats reveal-up">
-                <div class="stat-card">
-                    <span class="stat-num" data-count="4000" data-suffix="+">0</span>
-                    <span class="stat-label">Platform Users</span>
+    <main id="main-content">
+        <!-- ══════════ HERO ══════════ -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-badge reveal-up">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    <span>Available for Full-Stack, Cloud &amp; AI/ML Roles</span>
                 </div>
-                <div class="stat-divider"></div>
-                <div class="stat-card">
-                    <span class="stat-num" data-count="13">0</span>
-                    <span class="stat-label">Real Projects</span>
+
+                <picture class="hero-photo-mobile-wrap reveal-up">
+                    <source srcset="profile.webp" type="image/webp" />
+                    <img class="hero-photo-mobile" src="profile.jpg" alt="Jayanthi Jaya Krushna" width="160"
+                        height="160" loading="eager" />
+                </picture>
+
+                <h1 class="hero-name" aria-label="Jayanthi Jaya Krushna">
+                    <span class="split-line"><span class="split-word" style="--delay: 0.06s">Jayanthi</span></span>
+                    <span class="split-line">
+                        <span class="split-word gradient-text" style="--delay: 0.16s">Jaya</span>
+                        <span class="split-word gradient-text" style="--delay: 0.24s">Krushna</span>
+                    </span>
+                </h1>
+
+                <div class="hero-role reveal-up">
+                    <span class="role-prefix">I engineer</span>
+                    <span class="typed-wrapper">
+                        <span id="typed-text" class="typed-text">Production Full-Stack Platforms</span><span
+                            class="cursor-blink" aria-hidden="true">|</span>
+                    </span>
                 </div>
-                <div class="stat-divider"></div>
-                <div class="stat-card">
-                    <span class="stat-num" data-count="10" data-suffix="+">0</span>
-                    <span class="stat-label">Contest Wins</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-card">
-                    <span class="stat-num" data-count="9" data-decimal=".08">0</span>
-                    <span class="stat-label">CGPA</span>
-                </div>
-            </div>
-        </div>
 
-        <div class="hero-3d" id="hero-3d">
-            <div class="card-3d" id="card-3d">
-                <div class="card-3d-inner">
-                    <div class="card-status-pill">RGMCET ’27 · India</div>
-                    <img class="card-avatar-img" src="profile.jpg" alt="Jayanthi Jaya Krushna" />
-                    <h3>Jaya Krushna</h3>
-                    <p>Full-Stack &amp; AI/ML Engineer</p>
-                    <div class="card-tags">
-                        <span>Java</span><span>MLOps</span><span>React</span><span>AWS</span>
-                    </div>
-                    <div class="card-socials">
-                        <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub" title="GitHub">
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <path
-                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                            </svg>
-                        </a>
-                        <a href="https://linkedin.com/in/jaya-krushna-jayanthi" target="_blank"
-                            rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <path
-                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                                <rect x="2" y="9" width="4" height="12" />
-                                <circle cx="4" cy="4" r="2" />
-                            </svg>
-                        </a>
-                        <a href="https://leetcode.com/u/JAYA_KRUSHNA/" target="_blank" rel="noopener noreferrer"
-                            aria-label="LeetCode" title="LeetCode">
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <polyline points="16 18 22 12 16 6" />
-                                <polyline points="8 6 2 12 8 18" />
-                            </svg>
-                        </a>
-                        <a href="mailto:jayakrushna1622@gmail.com" aria-label="Email" title="Email">
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="card-glow"></div>
-                </div>
-            </div>
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-        </div>
-
-        <div class="scroll-indicator">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll</span>
-        </div>
-    </section>
-
-    <span class="section-sep" aria-hidden="true"></span>
-
-    <!-- About Section -->
-    <section class="section about" id="about">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// about_me</span>
-            <h2>Who I Am</h2>
-            <p class="section-subtitle">Combining strong CS fundamentals with production software engineering and AI.</p>
-        </div>
-
-        <div class="about-grid">
-            <div class="about-text reveal-left">
-                <p class="about-lead">
-                    I am a <strong>Computer Science &amp; Engineering (Data Science)</strong> undergraduate building
-                    production full-stack platforms, MLOps pipelines, and intelligent systems that scale.
-                </p>
-                <p>
-                    From shipping <strong>Advitiyans</strong> for <strong>4,000+ students and 100+ faculty</strong> on
-                    AWS to engineering <strong>GateGuard AI</strong> (a LightGBM predictive maintenance pipeline over 1.4M+
-                    telemetry records), I focus on clean architecture, measurable results, and real-world usability.
-                </p>
-                <p>
-                    Certified in <strong>UiPath Automation</strong>, <strong>Salesforce Agentforce</strong>, and
-                    <strong>DataCamp Data Analysis</strong>, I also lead technical communities and have won
-                    <strong>10+ coding competitions</strong> and <strong>two 24-hour hackathons</strong>.
+                <p class="hero-desc reveal-up">
+                    <strong>CSE (Data Science)</strong> undergraduate at RGMCET (<strong>9.08 CGPA</strong>) shipping
+                    AWS-backed platforms for <strong>4,000+ users</strong>, predictive MLOps pipelines, and
+                    constraint-based scheduling engines.
                 </p>
 
-                <div class="about-info-grid">
-                    <div class="info-item">
-                        <span class="info-label">Institution</span>
-                        <span class="info-val">RGMCET, Nandyal</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Degree</span>
-                        <span class="info-val">B.Tech CSE (Data Science)</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">CGPA</span>
-                        <span class="info-val">9.08 / 10</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">DSA Practice</span>
-                        <span class="info-val">100+ LeetCode Solved</span>
-                    </div>
-                </div>
-
-                <div class="coding-profiles">
-                    <span class="profiles-label">Coding Profiles</span>
-                    <div class="profiles-row">
-                        <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
-                            class="profile-chip">GitHub · JAYA-KRUSHNA</a>
-                        <a href="https://leetcode.com/u/JAYA_KRUSHNA/" target="_blank" rel="noopener noreferrer"
-                            class="profile-chip">LeetCode · JAYA_KRUSHNA</a>
-                        <a href="https://www.codechef.com/users/JAYA_KRUSHNA" target="_blank" rel="noopener noreferrer"
-                            class="profile-chip">CodeChef · JAYA_KRUSHNA</a>
-                        <a href="https://www.hackerrank.com/JAYA_KRUSHNA" target="_blank" rel="noopener noreferrer"
-                            class="profile-chip">HackerRank · JAYA_KRUSHNA</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="leadership-cards reveal-right">
-                <h3 class="sub-heading">Leadership &amp; Community</h3>
-                <div class="l-card">
-                    <div class="l-icon">
-                        <svg viewBox="0 0 24 24" width="22" height="22">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                <div class="hero-cta reveal-up">
+                    <a href="#projects" class="btn btn-primary" data-magnetic data-cursor-label="Explore">
+                        <span>View Projects</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
-                    </div>
-                    <div>
-                        <strong>Club Lead — Yuga Spark Hackathon Club</strong>
-                        <p>Organized and managed college-level hackathons, technical workshops, and peer problem-solving
-                            sessions at RGMCET.</p>
-                    </div>
-                </div>
-                <div class="l-card">
-                    <div class="l-icon cyan">
-                        <svg viewBox="0 0 24 24" width="22" height="22">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </a>
+                    <a href="Jaya_Krushna_Resume.pdf" download="Jaya_Krushna_Resume.pdf" class="btn btn-ghost"
+                        data-magnetic data-cursor-label="PDF">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
                         </svg>
-                    </div>
-                    <div>
-                        <strong>Community Lead — SOCH (Students Open Conversation Hub)</strong>
-                        <p>Leading student-driven tech conversations, mentoring juniors in software engineering, and
-                            building collaborative peer culture.</p>
-                    </div>
+                        <span>Download Resume</span>
+                    </a>
+                    <a href="resume.html" class="btn-link-subtle">Print View ↗</a>
                 </div>
-                <div class="l-card">
-                    <div class="l-icon pink">
-                        <svg viewBox="0 0 24 24" width="22" height="22">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                        </svg>
-                    </div>
-                    <div>
-                        <strong>Class Representative — CSE (Data Science)</strong>
-                        <p>Coordinating academic schedules, faculty communications, and departmental initiatives for the
-                            CSE-DS cohort.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <span class="section-sep" aria-hidden="true"></span>
-
-    <!-- Experience & Education Section -->
-    <section class="section experience" id="experience">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// experience_and_education</span>
-            <h2>Experience &amp; Academic Journey</h2>
-            <p class="section-subtitle">Industry internship experience alongside consistent academic excellence.</p>
-        </div>
-
-        <div class="exp-edu-grid">
-            <!-- Internship Panel -->
-            <div class="exp-panel reveal-left">
-                <h3 class="sub-heading">Internship Experience</h3>
-                <div class="internship-card">
-                    <div class="intern-header">
-                        <div class="intern-badge-wrap">
-                            <span class="intern-company">Infosys Springboard 7.0</span>
-                            <span class="intern-period">Jul 2026 – Sep 2026</span>
-                        </div>
-                        <a href="https://github.com/JAYA-KRUSHNA/government-subsidy.git" target="_blank"
-                            rel="noopener noreferrer" class="project-link">
-                            <svg viewBox="0 0 24 24" width="13" height="13">
-                                <path
-                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                            </svg>
-                            GitHub
-                        </a>
-                    </div>
-                    <h4 class="intern-role">Data Visualization Intern</h4>
-                    <p class="intern-project">Project: <strong>Digital Subsidy System</strong> — e-Governance &amp;
-                        Direct Benefit Transfer Platform</p>
-                    <ul class="intern-bullets">
-                        <li>Worked with <strong>Matplotlib</strong> and <strong>Tableau</strong> to build visual
-                            analytics dashboards for the Digital Subsidy System.</li>
-                        <li>Contributed to an enterprise e-Governance platform built with <strong>Java 17+ / Spring Boot
-                                3.3.3</strong>, Spring Security (JWT RBAC), MySQL, Chart.js, Apache POI, and OpenPDF.</li>
-                        <li>Gained hands-on experience designing data-driven reporting for automated eligibility scoring
-                            and multi-stage verification workflows.</li>
-                    </ul>
-                    <div class="intern-tags">
-                        <span>Matplotlib</span><span>Tableau</span><span>Java</span><span>Spring
-                            Boot</span><span>MySQL</span><span>Chart.js</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Education Panel -->
-            <div class="edu-panel reveal-right">
-                <h3 class="sub-heading">Education</h3>
-                <div class="edu-timeline">
-                    <div class="edu-card">
-                        <div class="edu-icon-wrap">
-                            <svg viewBox="0 0 24 24" width="22" height="22">
-                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                            </svg>
-                        </div>
-                        <div class="edu-content">
-                            <div class="edu-top">
-                                <div>
-                                    <h4>B.Tech — CSE (Data Science)</h4>
-                                    <p class="edu-institute">Rajeev Gandhi Memorial College of Engineering and
-                                        Technology, Nandyal</p>
-                                    <p class="edu-board">JNTUA, Anantapur</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="edu-year">2023 – 2027</span>
-                                    <span class="edu-grade purple">9.08 CGPA</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="edu-card">
-                        <div class="edu-icon-wrap cyan-icon">
-                            <svg viewBox="0 0 24 24" width="22" height="22">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                            </svg>
-                        </div>
-                        <div class="edu-content">
-                            <div class="edu-top">
-                                <div>
-                                    <h4>Intermediate (MPC)</h4>
-                                    <p class="edu-institute">Narayana Junior College, Anantapur</p>
-                                    <p class="edu-board">Board of Intermediate Education, Andhra Pradesh</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="edu-year">2023</span>
-                                    <span class="edu-grade cyan">97.2%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="edu-card">
-                        <div class="edu-icon-wrap pink-icon">
-                            <svg viewBox="0 0 24 24" width="22" height="22">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                            </svg>
-                        </div>
-                        <div class="edu-content">
-                            <div class="edu-top">
-                                <div>
-                                    <h4>S.S.C (10th)</h4>
-                                    <p class="edu-institute">Keshava Reddy High School, Anantapur</p>
-                                    <p class="edu-board">Board of Secondary Education, Andhra Pradesh</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="edu-year">2021</span>
-                                    <span class="edu-grade pink">98.6%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <span class="section-sep" aria-hidden="true"></span>
-
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// projects_catalog</span>
-            <h2>Featured &amp; GitHub Projects</h2>
-            <p class="section-subtitle">All 13 real-world repositories from my resume and GitHub — click any project to
-                inspect its architecture and metrics.</p>
-        </div>
-
-        <!-- Flagship Resume Highlights -->
-        <div class="flagship-wrap reveal-up" id="featured-wrap">
-            <h3 class="sub-heading">Resume Flagships</h3>
-            <div class="flagship-grid" id="flagship-grid"></div>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="projects-controls reveal-up">
-            <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects by category">
-                <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All <span
-                        class="pill-count">13</span></button>
-                <button class="filter-pill" data-filter="ai-ml" role="tab" aria-selected="false">AI &amp; ML <span
-                        class="pill-count">6</span></button>
-                <button class="filter-pill" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp;
-                    Cloud <span class="pill-count">5</span></button>
-                <button class="filter-pill" data-filter="cv-3d" role="tab" aria-selected="false">Vision &amp; 3D <span
-                        class="pill-count">2</span></button>
-            </div>
-            <div class="project-search-wrap">
-                <svg viewBox="0 0 24 24" width="16" height="16">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="search" id="project-search" placeholder="Search by title or tech (e.g. FastAPI, LightGBM)..."
-                    aria-label="Search projects" />
-            </div>
-        </div>
-
-        <h3 class="sub-heading" id="catalog-heading">More Repositories</h3>
-
-        <!-- Full Projects Grid -->
-        <div class="projects-grid" id="projects-grid"></div>
-        <p class="projects-empty hidden" id="projects-empty">No projects match that filter or search query.</p>
-    </section>
-
-    <span class="section-sep" aria-hidden="true"></span>
-
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// technical_skills</span>
-            <h2>Technical Arsenal</h2>
-            <p class="section-subtitle">Tools, frameworks, and CS fundamentals verified across shipped codebases.</p>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap purple">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <rect x="2" y="3" width="20" height="14" rx="2" />
-                            <path d="M8 21h8M12 17v4" />
-                        </svg>
-                    </div>
-                    <h3>Languages</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag purple">Java</span>
-                    <span class="skill-tag purple">Python</span>
-                    <span class="skill-tag purple">C</span>
-                    <span class="skill-tag purple">TypeScript</span>
-                    <span class="skill-tag purple">JavaScript</span>
-                    <span class="skill-tag purple">SQL / PL/pgSQL</span>
-                </div>
-            </div>
-
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap pink">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" />
-                            <path d="M2 21a8 8 0 0 1 10.434-7.62M17 14l2.5 2.5-5 5L12 19" />
-                            <path d="M19.5 16.5L22 14" />
-                        </svg>
-                    </div>
-                    <h3>ML &amp; Data Science</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag pink">LightGBM</span>
-                    <span class="skill-tag pink">Scikit-learn</span>
-                    <span class="skill-tag pink">TensorFlow / TF.js</span>
-                    <span class="skill-tag pink">Pandas</span>
-                    <span class="skill-tag pink">NumPy &amp; SciPy</span>
-                    <span class="skill-tag pink">Plotly</span>
-                    <span class="skill-tag pink">Matplotlib</span>
-                    <span class="skill-tag pink">Tableau</span>
-                </div>
-            </div>
-
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap cyan">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="2" y1="12" x2="22" y2="12" />
+                <div class="hero-socials reveal-up">
+                    <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
+                        class="social-pill" aria-label="GitHub profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                             <path
-                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                         </svg>
-                    </div>
-                    <h3>Frontend &amp; Visualization</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag cyan">React</span>
-                    <span class="skill-tag cyan">Next.js</span>
-                    <span class="skill-tag cyan">Tailwind CSS</span>
-                    <span class="skill-tag cyan">Vite</span>
-                    <span class="skill-tag cyan">HTML5 &amp; CSS3</span>
-                    <span class="skill-tag cyan">Three.js</span>
-                    <span class="skill-tag cyan">Recharts / Chart.js</span>
-                    <span class="skill-tag cyan">Leaflet</span>
-                </div>
-            </div>
-
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap green">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <ellipse cx="12" cy="5" rx="9" ry="3" />
-                            <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
-                            <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/jaya-krushna-jayanthi" target="_blank" rel="noopener noreferrer"
+                        class="social-pill" aria-label="LinkedIn profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path
+                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
                         </svg>
-                    </div>
-                    <h3>Backend &amp; Databases</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag green">Node.js &amp; Express</span>
-                    <span class="skill-tag green">FastAPI</span>
-                    <span class="skill-tag green">Flask</span>
-                    <span class="skill-tag green">Spring Boot</span>
-                    <span class="skill-tag green">PostgreSQL</span>
-                    <span class="skill-tag green">MySQL</span>
-                    <span class="skill-tag green">SQLite</span>
-                    <span class="skill-tag green">Supabase</span>
-                </div>
-            </div>
-
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap amber">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
-                            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                        </svg>
-                    </div>
-                    <h3>Cloud, MLOps &amp; Tools</h3>
-                </div>
-                <div class="skill-tags">
-                    <span class="skill-tag amber">AWS Cognito &amp; CDK</span>
-                    <span class="skill-tag amber">AWS Lambda &amp; RDS</span>
-                    <span class="skill-tag amber">Docker</span>
-                    <span class="skill-tag amber">GitHub Actions</span>
-                    <span class="skill-tag amber">Pytest</span>
-                    <span class="skill-tag amber">Git &amp; GitHub</span>
-                    <span class="skill-tag amber">Jupyter &amp; Colab</span>
-                    <span class="skill-tag amber">VS Code</span>
-                </div>
-            </div>
-
-            <div class="skill-category reveal-up">
-                <div class="skill-cat-header">
-                    <div class="skill-cat-icon-wrap purple">
-                        <svg viewBox="0 0 24 24" width="20" height="20">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://leetcode.com/u/JAYA_KRUSHNA/" target="_blank" rel="noopener noreferrer"
+                        class="social-pill" aria-label="LeetCode profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                             <polyline points="16 18 22 12 16 6" />
                             <polyline points="8 6 2 12 8 18" />
                         </svg>
-                    </div>
-                    <h3>Core CS &amp; Architecture</h3>
+                        <span>LeetCode</span>
+                    </a>
+                    <a href="mailto:jayakrushna1622@gmail.com" class="social-pill" aria-label="Send email">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        <span>Email</span>
+                    </a>
                 </div>
-                <div class="skill-tags">
-                    <span class="skill-tag purple">Data Structures &amp; Algorithms</span>
-                    <span class="skill-tag purple">Constraint Satisfaction (CSP)</span>
-                    <span class="skill-tag purple">MLOps &amp; Drift Detection</span>
-                    <span class="skill-tag purple">JWT &amp; RBAC Security</span>
-                    <span class="skill-tag purple">REST APIs</span>
+
+                <div class="hero-stats reveal-up">
+                    <div class="stat-glass">
+                        <span class="stat-num" data-count="4000" data-suffix="+">4,000+</span>
+                        <span class="stat-label">Platform Users</span>
+                    </div>
+                    <div class="stat-glass">
+                        <span class="stat-num" data-count="13">13</span>
+                        <span class="stat-label">Shipped Projects</span>
+                    </div>
+                    <div class="stat-glass">
+                        <span class="stat-num" data-count="10" data-suffix="+">10+</span>
+                        <span class="stat-label">Contest Wins</span>
+                    </div>
+                    <div class="stat-glass">
+                        <span class="stat-num" data-count="9" data-decimal=".08">9.08</span>
+                        <span class="stat-label">CGPA</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <span class="section-sep" aria-hidden="true"></span>
+            <!-- Upgraded 3D Profile Card with Glow Ring & Orbiting Chips -->
+            <div class="hero-3d" id="hero-3d">
+                <div class="orbit-chip orbit-chip-1">AWS Cloud</div>
+                <div class="orbit-chip orbit-chip-2">LightGBM</div>
+                <div class="orbit-chip orbit-chip-3">React + TS</div>
+                <div class="orbit-chip orbit-chip-4">Java · DSA</div>
 
-    <!-- Achievements & Certifications Section -->
-    <section class="section achievements" id="achievements">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// achievements_and_certifications</span>
-            <h2>Awards, Milestones &amp; Certifications</h2>
-            <p class="section-subtitle">Recognized across hackathons, competitive programming, innovation meets, and
-                industry credentials.</p>
-        </div>
+                <div class="card-3d" id="card-3d">
+                    <div class="card-glow-ring" aria-hidden="true"></div>
+                    <div class="card-3d-inner">
+                        <div class="card-status-pill">RGMCET ’27 · India</div>
+                        <picture>
+                            <source srcset="profile.webp" type="image/webp" />
+                            <img class="card-avatar-img" src="profile.jpg" alt="Jayanthi Jaya Krushna" width="684"
+                                height="1433" loading="eager" fetchpriority="high" />
+                        </picture>
+                        <h3>Jaya Krushna</h3>
+                        <p>Full-Stack, Cloud &amp; AI/ML</p>
+                        <div class="card-tags">
+                            <span>0.888 AUC-ROC</span>
+                            <span>4K+ Users</span>
+                            <span>100+ DSA</span>
+                        </div>
+                        <div class="card-glow" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="achievements-row">
-            <div class="ach-timeline reveal-left">
-                <h3 class="sub-heading">Competitions &amp; Awards</h3>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+                <div class="scroll-mouse" aria-hidden="true">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll down</span>
+            </a>
+        </section>
 
-                <div class="atl-item">
-                    <div class="atl-dot">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#fbbf24">
+        <span class="section-sep" aria-hidden="true"></span>
+
+        <!-- ══════════ ABOUT ══════════ -->
+        <section class="section about" id="about">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 01. about_me</span>
+                <h2>Engineering Systems That Scale</h2>
+                <p class="section-subtitle">Combining CS fundamentals, cloud architecture, and applied Machine Learning.</p>
+            </div>
+
+            <!-- 4-Card Highlights Strip -->
+            <div class="highlights-strip reveal-up">
+                <div class="highlight-card spotlight-card">
+                    <span class="hl-kicker">Hackathons</span>
+                    <strong>2× 24-Hour Wins</strong>
+                    <p>Including 1st Place at JNTU Ananthapuram</p>
+                </div>
+                <div class="highlight-card spotlight-card">
+                    <span class="hl-kicker">Leadership</span>
+                    <strong>Yuga Spark &amp; SOCH Lead</strong>
+                    <p>Organizing college hackathons &amp; peer mentoring</p>
+                </div>
+                <div class="highlight-card spotlight-card">
+                    <span class="hl-kicker">Cloud Scale</span>
+                    <strong>4,000+ AWS Users</strong>
+                    <p>Production platform for students &amp; 100+ faculty</p>
+                </div>
+                <div class="highlight-card spotlight-card">
+                    <span class="hl-kicker">Predictive ML</span>
+                    <strong>0.888 AUC-ROC</strong>
+                    <p>1.4M+ telemetry rows &amp; 67% more failures caught</p>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text reveal-left">
+                    <p class="about-lead">
+                        I am a <strong>Computer Science &amp; Engineering (Data Science)</strong> undergraduate at RGMCET,
+                        Nandyal (<strong>9.08 CGPA</strong>), focused on turning complex requirements into clean,
+                        production-ready software.
+                    </p>
+                    <p>
+                        I built and shipped <strong>Advitiyans</strong> on AWS (React, TypeScript, Express Lambda,
+                        PostgreSQL RDS, Cognito) serving <strong>4,000+ students and 100+ faculty</strong>, and
+                        engineered <strong>GateGuard AI</strong>, an end-to-end MLOps failure prediction system achieving
+                        <strong>0.888 AUC-ROC</strong> across 1.4M+ telemetry records.
+                    </p>
+                    <p>
+                        Certified in <strong>UiPath Automation</strong>, <strong>Salesforce Agentforce</strong>, and
+                        <strong>DataCamp Data Analysis</strong>, I lead technical communities and have won <strong>10+
+                            coding competitions</strong>.
+                    </p>
+
+                    <div class="currently-card spotlight-card">
+                        <div class="currently-head">
+                            <span class="pulse-ring" aria-hidden="true"></span>
+                            <span>Currently Building &amp; Learning</span>
+                        </div>
+                        <p>Deepening skills in <strong>Advanced ML</strong>, <strong>System Design</strong>, and
+                            <strong>Cloud Architecture</strong> while building AI-powered EdTech platforms and
+                            intelligent scheduling engines.</p>
+                    </div>
+                </div>
+
+                <div class="about-side reveal-right">
+                    <h3 class="sub-heading">Coding Profiles</h3>
+                    <div class="coding-cards-grid">
+                        <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
+                            class="coding-card spotlight-card" data-cursor-label="Open">
+                            <span class="coding-platform">GitHub</span>
+                            <strong>JAYA-KRUSHNA</strong>
+                            <span class="coding-meta">20 Public Repos · Open Source ↗</span>
+                        </a>
+                        <a href="https://leetcode.com/u/JAYA_KRUSHNA/" target="_blank" rel="noopener noreferrer"
+                            class="coding-card spotlight-card" data-cursor-label="Open">
+                            <span class="coding-platform">LeetCode</span>
+                            <strong>JAYA_KRUSHNA</strong>
+                            <span class="coding-meta">100+ DSA Problems Solved ↗</span>
+                        </a>
+                        <a href="https://www.codechef.com/users/JAYA_KRUSHNA" target="_blank" rel="noopener noreferrer"
+                            class="coding-card spotlight-card" data-cursor-label="Open">
+                            <span class="coding-platform">CodeChef</span>
+                            <strong>JAYA_KRUSHNA</strong>
+                            <span class="coding-meta">Competitive Programming ↗</span>
+                        </a>
+                        <a href="https://www.hackerrank.com/JAYA_KRUSHNA" target="_blank" rel="noopener noreferrer"
+                            class="coding-card spotlight-card" data-cursor-label="Open">
+                            <span class="coding-platform">HackerRank</span>
+                            <strong>JAYA_KRUSHNA</strong>
+                            <span class="coding-meta">Java, SQL &amp; Problem Solving ↗</span>
+                        </a>
+                    </div>
+
+                    <h3 class="sub-heading" style="margin-top: 2rem;">Leadership Roles</h3>
+                    <div class="leadership-cards">
+                        <div class="l-card spotlight-card">
+                            <div class="l-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Club Lead — Yuga Spark Hackathon Club</strong>
+                                <p>Organized and managed college-level hackathons and peer workshops.</p>
+                            </div>
+                        </div>
+                        <div class="l-card spotlight-card">
+                            <div class="l-icon cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Community Lead — SOCH</strong>
+                                <p>Leading Students Open Conversation Hub &amp; mentoring juniors in tech.</p>
+                            </div>
+                        </div>
+                        <div class="l-card spotlight-card">
+                            <div class="l-icon pink">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Class Representative — CSE (Data Science)</strong>
+                                <p>Coordinating academics and departmental initiatives for the cohort.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <span class="section-sep" aria-hidden="true"></span>
+
+        <!-- ══════════ EXPERIENCE & EDUCATION (ANIMATED TIMELINE) ══════════ -->
+        <section class="section experience" id="experience">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 02. experience_and_education</span>
+                <h2>Experience &amp; Academic Timeline</h2>
+                <p class="section-subtitle">Industry internship delivery paired with consistent academic excellence.</p>
+            </div>
+
+            <div class="timeline-wrapper" id="exp-timeline">
+                <div class="timeline-track" aria-hidden="true">
+                    <div class="timeline-progress" id="timeline-progress"></div>
+                </div>
+
+                <!-- Internship Entry -->
+                <article class="timeline-entry reveal-up">
+                    <div class="timeline-node emerald" aria-hidden="true">
+                        <span class="node-ping"></span>
+                    </div>
+                    <div class="timeline-card spotlight-card internship-accent">
+                        <div class="timeline-top">
+                            <div>
+                                <span class="timeline-kicker emerald">Internship · Jul 2026 – Sep 2026</span>
+                                <h3>Data Visualization Intern — Infosys Springboard 7.0</h3>
+                                <p class="timeline-org">Digital Subsidy System (e-Governance &amp; Direct Benefit Transfer)</p>
+                            </div>
+                            <a href="https://github.com/JAYA-KRUSHNA/government-subsidy" target="_blank"
+                                rel="noopener noreferrer" class="project-link" data-cursor-label="Code">
+                                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Built interactive analytics dashboards using <strong>Matplotlib</strong> and
+                                <strong>Tableau</strong> for the Digital Subsidy System.</li>
+                            <li>Worked on an enterprise <strong>Java 17+ / Spring Boot 3.3.3</strong> architecture with
+                                Spring Security (JWT RBAC), MySQL, Chart.js, Apache POI, and OpenPDF.</li>
+                            <li>Gained hands-on experience visualizing automated eligibility scoring and multi-stage
+                                verification workflows on a real-world e-Governance system.</li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Tableau</span><span>Matplotlib</span><span>Chart.js</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- B.Tech Entry with Animated CGPA Ring -->
+                <article class="timeline-entry reveal-up">
+                    <div class="timeline-node purple" aria-hidden="true"></div>
+                    <div class="timeline-card spotlight-card edu-ring-card">
+                        <div class="edu-ring-wrap">
+                            <svg class="cgpa-ring" viewBox="0 0 100 100" width="94" height="94"
+                                aria-label="CGPA 9.08 out of 10">
+                                <defs>
+                                    <linearGradient id="cgpa-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8b5cf6" />
+                                        <stop offset="100%" stop-color="#06b6d4" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="ring-bg" cx="50" cy="50" r="42" />
+                                <circle class="ring-progress" id="cgpa-ring-circle" cx="50" cy="50" r="42"
+                                    data-percent="90.8" />
+                            </svg>
+                            <div class="ring-text">
+                                <strong>9.08</strong>
+                                <span>CGPA</span>
+                            </div>
+                        </div>
+                        <div class="edu-details">
+                            <span class="timeline-kicker purple">Education · 2023 – 2027</span>
+                            <h3>B.Tech in Computer Science &amp; Engineering (Data Science)</h3>
+                            <p class="timeline-org">Rajeev Gandhi Memorial College of Engineering and Technology,
+                                Nandyal · JNTUA</p>
+                            <p class="timeline-note">Consistent academic excellence alongside leading technical
+                                communities and shipping production platforms.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Intermediate Entry -->
+                <article class="timeline-entry reveal-up">
+                    <div class="timeline-node cyan" aria-hidden="true"></div>
+                    <div class="timeline-card spotlight-card edu-compact-card">
+                        <div class="timeline-top">
+                            <div>
+                                <span class="timeline-kicker cyan">Education · 2023</span>
+                                <h3>Intermediate (MPC)</h3>
+                                <p class="timeline-org">Narayana Junior College, Anantapur · Board of Intermediate
+                                    Education, AP</p>
+                            </div>
+                            <span class="grade-badge cyan">97.2%</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- S.S.C Entry -->
+                <article class="timeline-entry reveal-up">
+                    <div class="timeline-node pink" aria-hidden="true"></div>
+                    <div class="timeline-card spotlight-card edu-compact-card">
+                        <div class="timeline-top">
+                            <div>
+                                <span class="timeline-kicker pink">Education · 2021</span>
+                                <h3>S.S.C (10th Standard)</h3>
+                                <p class="timeline-org">Keshava Reddy High School, Anantapur · Board of Secondary
+                                    Education, AP</p>
+                            </div>
+                            <span class="grade-badge pink">98.6%</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <span class="section-sep" aria-hidden="true"></span>
+
+        <!-- ══════════ PROJECTS ══════════ -->
+        <section class="section projects" id="projects">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 03. projects_showcase</span>
+                <h2>Featured &amp; Shipped Projects</h2>
+                <p class="section-subtitle">2 flagship resume platforms and all 13 verified GitHub repositories — click
+                    any card to inspect Problem → Solution → Architecture → Impact.</p>
+            </div>
+
+            <!-- Flagship Spotlight Cards -->
+            <div class="flagship-wrap reveal-up" id="featured-wrap">
+                <div class="section-subbar">
+                    <h3 class="sub-heading">Resume Flagships</h3>
+                </div>
+                <div class="flagship-grid" id="flagship-grid"></div>
+            </div>
+
+            <!-- Segmented Controls, Sort & Search -->
+            <div class="projects-controls reveal-up">
+                <div class="segmented-control" id="project-filters" role="tablist"
+                    aria-label="Filter projects by category">
+                    <button type="button" class="seg-btn active" data-filter="all" role="tab" aria-selected="true">
+                        All <span class="seg-count">13</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-filter="ai-ml" role="tab" aria-selected="false">
+                        AI &amp; ML <span class="seg-count">6</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-filter="fullstack" role="tab" aria-selected="false">
+                        Full-Stack &amp; Cloud <span class="seg-count">5</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-filter="cv-3d" role="tab" aria-selected="false">
+                        Vision &amp; 3D <span class="seg-count">2</span>
+                    </button>
+                </div>
+
+                <div class="controls-right">
+                    <div class="sort-control" role="group" aria-label="Sort projects">
+                        <button type="button" class="sort-btn active" data-sort="featured">Featured</button>
+                        <button type="button" class="sort-btn" data-sort="recent">Most Recent</button>
+                    </div>
+
+                    <div class="project-search-wrap">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="search" id="project-search" placeholder="Search title or tech..."
+                            aria-label="Search projects" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-meta-bar">
+                <h3 class="sub-heading" id="catalog-heading">More Repositories</h3>
+                <span class="result-count-pill" id="result-count-pill" aria-live="polite">Showing 11 of 13</span>
+            </div>
+
+            <div class="projects-grid" id="projects-grid"></div>
+
+            <!-- Animated Empty State -->
+            <div class="projects-empty hidden" id="projects-empty" role="status">
+                <div class="empty-icon" aria-hidden="true">⌘</div>
+                <h4>No matching repositories found</h4>
+                <p>Try clearing your search term or switching back to all categories.</p>
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn">Reset Filters</button>
+            </div>
+        </section>
+
+        <span class="section-sep" aria-hidden="true"></span>
+
+        <!-- ══════════ SKILLS ══════════ -->
+        <section class="section skills" id="skills">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 04. technical_arsenal</span>
+                <h2>Skills &amp; Tech Stack</h2>
+                <p class="section-subtitle">Core languages, ML frameworks, and cloud infrastructure verified across
+                    production repositories.</p>
+            </div>
+
+            <!-- Subtle Infinite Tech Marquee -->
+            <div class="skills-marquee reveal-up" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Java</span><span>Python</span><span>TypeScript</span><span>React 19</span><span>Next.js</span><span>Node.js</span><span>FastAPI</span><span>Spring Boot</span><span>LightGBM</span><span>Scikit-learn</span><span>TensorFlow</span><span>PostgreSQL</span><span>AWS Cognito &amp; CDK</span><span>Docker</span><span>Pytest</span><span>Tableau</span>
+                    <span>Java</span><span>Python</span><span>TypeScript</span><span>React 19</span><span>Next.js</span><span>Node.js</span><span>FastAPI</span><span>Spring Boot</span><span>LightGBM</span><span>Scikit-learn</span><span>TensorFlow</span><span>PostgreSQL</span><span>AWS Cognito &amp; CDK</span><span>Docker</span><span>Pytest</span><span>Tableau</span>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap purple">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <path d="M8 21h8M12 17v4" />
+                            </svg>
+                        </div>
+                        <h3>Languages</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag purple">Java</span>
+                        <span class="skill-tag purple">Python</span>
+                        <span class="skill-tag purple">C</span>
+                        <span class="skill-tag purple">TypeScript</span>
+                        <span class="skill-tag purple">JavaScript</span>
+                        <span class="skill-tag purple">SQL / PL/pgSQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap pink">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" />
+                                <path d="M2 21a8 8 0 0 1 10.434-7.62M17 14l2.5 2.5-5 5L12 19" />
+                            </svg>
+                        </div>
+                        <h3>ML &amp; Data Science</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag pink">LightGBM</span>
+                        <span class="skill-tag pink">Scikit-learn</span>
+                        <span class="skill-tag pink">TensorFlow / TF.js</span>
+                        <span class="skill-tag pink">Pandas</span>
+                        <span class="skill-tag pink">NumPy &amp; SciPy</span>
+                        <span class="skill-tag pink">Plotly</span>
+                        <span class="skill-tag pink">Matplotlib</span>
+                        <span class="skill-tag pink">Tableau</span>
+                    </div>
+                </div>
+
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap cyan">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </div>
+                        <h3>Frontend &amp; Visualization</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag cyan">React</span>
+                        <span class="skill-tag cyan">Next.js</span>
+                        <span class="skill-tag cyan">Tailwind CSS</span>
+                        <span class="skill-tag cyan">Vite</span>
+                        <span class="skill-tag cyan">HTML5 &amp; CSS3</span>
+                        <span class="skill-tag cyan">Three.js</span>
+                        <span class="skill-tag cyan">Recharts / Chart.js</span>
+                        <span class="skill-tag cyan">Leaflet</span>
+                    </div>
+                </div>
+
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap green">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+                            </svg>
+                        </div>
+                        <h3>Backend &amp; Databases</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag green">Node.js &amp; Express</span>
+                        <span class="skill-tag green">FastAPI</span>
+                        <span class="skill-tag green">Flask</span>
+                        <span class="skill-tag green">Spring Boot</span>
+                        <span class="skill-tag green">PostgreSQL</span>
+                        <span class="skill-tag green">MySQL</span>
+                        <span class="skill-tag green">SQLite</span>
+                        <span class="skill-tag green">Supabase</span>
+                    </div>
+                </div>
+
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap amber">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                            </svg>
+                        </div>
+                        <h3>Cloud, MLOps &amp; Tools</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag amber">AWS Cognito &amp; CDK</span>
+                        <span class="skill-tag amber">AWS Lambda &amp; RDS</span>
+                        <span class="skill-tag amber">Docker</span>
+                        <span class="skill-tag amber">GitHub Actions</span>
+                        <span class="skill-tag amber">Pytest</span>
+                        <span class="skill-tag amber">Git &amp; GitHub</span>
+                        <span class="skill-tag amber">Jupyter &amp; Colab</span>
+                        <span class="skill-tag amber">VS Code</span>
+                    </div>
+                </div>
+
+                <div class="skill-category spotlight-card reveal-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon-wrap purple">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                        </div>
+                        <h3>Core CS &amp; Architecture</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag purple">Data Structures &amp; Algorithms</span>
+                        <span class="skill-tag purple">Constraint Satisfaction (CSP)</span>
+                        <span class="skill-tag purple">MLOps &amp; Drift Detection</span>
+                        <span class="skill-tag purple">JWT &amp; RBAC Security</span>
+                        <span class="skill-tag purple">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <span class="section-sep" aria-hidden="true"></span>
+
+        <!-- ══════════ ACHIEVEMENTS & CERTIFICATIONS ══════════ -->
+        <section class="section achievements" id="achievements">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 05. awards_and_certifications</span>
+                <h2>Honors, Hackathons &amp; Credentials</h2>
+                <p class="section-subtitle">Competitive programming results, hackathon wins, and verified technical
+                    certifications.</p>
+            </div>
+
+            <div class="trophy-grid reveal-up">
+                <article class="trophy-card spotlight-card">
+                    <div class="trophy-icon gold" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
                             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                             <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                             <path d="M4 22h16" />
@@ -631,80 +823,67 @@
                             <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
                         </svg>
                     </div>
-                    <div class="atl-content">
-                        <span class="atl-rank gold">Winner ×2</span>
-                        <h4>24-Hour Hackathons</h4>
-                        <p>Won two 24-hour hackathons (including 1st Place at JNTU Ananthapuram), shipping end-to-end
-                            full-stack &amp; AI solutions under intense time constraints.</p>
-                    </div>
-                </div>
+                    <span class="trophy-badge gold">Winner ×2</span>
+                    <h3>24-Hour Hackathons</h3>
+                    <p>Won two 24-hour hackathons, including 1st Place at JNTU Ananthapuram building an end-to-end
+                        full-stack product.</p>
+                </article>
 
-                <div class="atl-item">
-                    <div class="atl-dot">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#a78bfa">
+                <article class="trophy-card spotlight-card">
+                    <div class="trophy-icon purple" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
                             <polyline points="16 18 22 12 16 6" />
                             <polyline points="8 6 2 12 8 18" />
                         </svg>
                     </div>
-                    <div class="atl-content">
-                        <span class="atl-rank purple">Winner ×10+</span>
-                        <h4>Coding &amp; SQL Competitions</h4>
-                        <p>Winner of 10+ coding competitions, including 1st Place in an Inter-College SQL Hackathon and
-                            multiple competitive programming contests.</p>
-                    </div>
-                </div>
+                    <span class="trophy-badge purple">Winner ×10+</span>
+                    <h3>Coding &amp; SQL Competitions</h3>
+                    <p>Winner of 10+ coding competitions, including 1st Place in an Inter-College SQL Hackathon.</p>
+                </article>
 
-                <div class="atl-item">
-                    <div class="atl-dot">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#06b6d4">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                <article class="trophy-card spotlight-card">
+                    <div class="trophy-icon cyan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                         </svg>
                     </div>
-                    <div class="atl-content">
-                        <span class="atl-rank cyan">Finalist</span>
-                        <h4>IIC Regional Meet</h4>
-                        <p>Selected for the final round in the Institution's Innovation Council (IIC) Regional Meet for
-                            technical innovation.</p>
-                    </div>
-                </div>
+                    <span class="trophy-badge cyan">Finalist</span>
+                    <h3>IIC Regional Meet</h3>
+                    <p>Selected for the final round in the Institution's Innovation Council (IIC) Regional Meet.</p>
+                </article>
 
-                <div class="atl-item">
-                    <div class="atl-dot">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#34d399">
+                <article class="trophy-card spotlight-card">
+                    <div class="trophy-icon emerald" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
                             <path d="M12 2L2 7l10 5 10-5-10-5z" />
                             <path d="M2 17l10 5 10-5" />
                             <path d="M2 12l10 5 10-5" />
                         </svg>
                     </div>
-                    <div class="atl-content">
-                        <span class="atl-rank green">National Winner ×2</span>
-                        <h4>National-Level Abacus Championship</h4>
-                        <p>Two-time National-Level Abacus Championship winner (Hyderabad &amp; Bengaluru) — rapid
-                            mental math and analytical precision.</p>
-                    </div>
-                </div>
+                    <span class="trophy-badge emerald">National ×2</span>
+                    <h3>National Abacus Championship</h3>
+                    <p>Two-time National-Level Abacus Championship winner (Hyderabad &amp; Bengaluru).</p>
+                </article>
 
-                <div class="atl-item">
-                    <div class="atl-dot">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="#06b6d4">
-                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" />
-                            <path d="M16 8l-4 4-4-4" />
-                            <line x1="12" y1="16" x2="12" y2="12" />
+                <article class="trophy-card spotlight-card">
+                    <div class="trophy-icon cyan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M7 20h10l-2-7H9l-2 7z" />
+                            <path d="M5 22h14" />
                         </svg>
                     </div>
-                    <div class="atl-content">
-                        <span class="atl-rank cyan">Champion</span>
-                        <h4>Zonal Level Chess Championship</h4>
-                        <p>Strategic foresight and tactical calculation outside the codebase.</p>
-                    </div>
-                </div>
+                    <span class="trophy-badge cyan">Champion</span>
+                    <h3>Zonal Level Chess</h3>
+                    <p>Zonal Level Chess Championship winner — strategic calculation beyond code.</p>
+                </article>
             </div>
 
-            <div class="certs-panel reveal-right">
-                <h3 class="sub-heading">Certifications</h3>
-
-                <div class="cert-card">
-                    <div class="cert-icon-wrap purple">
+            <h3 class="sub-heading" style="margin-top: 3.25rem;">Certifications</h3>
+            <div class="certs-grid reveal-up">
+                <div class="cert-card spotlight-card">
+                    <div class="cert-icon-wrap purple" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="22" height="22">
                             <rect x="2" y="3" width="20" height="14" rx="2" />
                             <path d="M8 21h8M12 17v4" />
@@ -712,27 +891,29 @@
                         </svg>
                     </div>
                     <div class="cert-body">
-                        <strong>UiPath Automation Developer Associate Training</strong>
-                        <span>UiPath · Robotic Process Automation</span>
-                        <div class="cert-badge">Associate Certified</div>
+                        <span class="cert-issuer">UiPath</span>
+                        <h4>UiPath Automation Developer Associate Training</h4>
+                        <p>Robotic Process Automation</p>
+                        <span class="cert-badge">Associate Certified</span>
                     </div>
                 </div>
 
-                <div class="cert-card">
-                    <div class="cert-icon-wrap cyan">
+                <div class="cert-card spotlight-card">
+                    <div class="cert-icon-wrap cyan" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="22" height="22">
                             <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
                         </svg>
                     </div>
                     <div class="cert-body">
-                        <strong>Salesforce Agentforce Specialist</strong>
-                        <span>Salesforce Platform · AI Agents &amp; CRM</span>
-                        <div class="cert-badge">Specialist Certified</div>
+                        <span class="cert-issuer">Salesforce</span>
+                        <h4>Salesforce Agentforce Specialist</h4>
+                        <p>AI Agents &amp; Salesforce Platform</p>
+                        <span class="cert-badge">Specialist Certified</span>
                     </div>
                 </div>
 
-                <div class="cert-card">
-                    <div class="cert-icon-wrap amber">
+                <div class="cert-card spotlight-card">
+                    <div class="cert-icon-wrap amber" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="22" height="22">
                             <line x1="18" y1="20" x2="18" y2="10" />
                             <line x1="12" y1="20" x2="12" y2="4" />
@@ -740,147 +921,161 @@
                         </svg>
                     </div>
                     <div class="cert-body">
-                        <strong>DataCamp – Data Analyst</strong>
-                        <span>DataCamp · Data Analytics &amp; Visualization</span>
-                        <div class="cert-badge">Verified Certificate</div>
+                        <span class="cert-issuer">DataCamp</span>
+                        <h4>DataCamp – Data Analyst</h4>
+                        <p>Data Analytics, SQL &amp; Visualization</p>
+                        <span class="cert-badge">Verified Certificate</span>
                     </div>
-                </div>
-
-                <div class="resume-callout">
-                    <div>
-                        <h4>Need a formatted copy?</h4>
-                        <p>Open my clean, print-ready resume with all verified projects and credentials.</p>
-                    </div>
-                    <a href="resume.html" class="btn btn-primary btn-sm">
-                        <span>Open Resume</span>
-                        <svg viewBox="0 0 24 24" width="15" height="15">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                        </svg>
-                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <span class="section-sep" aria-hidden="true"></span>
+        <span class="section-sep" aria-hidden="true"></span>
 
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="section-header reveal-up">
-            <span class="section-tag">// contact</span>
-            <h2>Let's Connect</h2>
-            <p class="section-subtitle">Open to internships, full-stack &amp; AI/ML engineering roles, and impactful
-                collaborations.</p>
-        </div>
-
-        <div class="contact-wrapper">
-            <div class="contact-form-panel reveal-up">
-                <h3 class="sub-heading">Send a Message</h3>
-                <form class="contact-form" action="https://formsubmit.co/jayakrushna1622@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New Portfolio Contact Message!" />
-                    <input type="hidden" name="_captcha" value="false" />
-                    <input type="text" name="_honey" style="display:none" />
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="your@email.com" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="What's on your mind?"
-                            required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary form-btn">
-                        <span>Send Message</span>
-                        <svg viewBox="0 0 24 24" width="18" height="18">
-                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                        </svg>
-                    </button>
-                </form>
+        <!-- ══════════ CONTACT ══════════ -->
+        <section class="section contact" id="contact">
+            <div class="section-header reveal-up">
+                <span class="section-tag">// 06. contact</span>
+                <h2>Let's build something great</h2>
+                <p class="section-subtitle">Open to Full-Stack, AWS Cloud, ML/MLOps, and Computer Vision internships
+                    and engineering roles.</p>
+                <div class="availability-pill">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    <span>Available for internships &amp; fresher engineering roles</span>
+                </div>
             </div>
 
-            <div class="contact-info-panel reveal-up">
-                <div class="contact-text">
-                    <p>Reach out directly via email, GitHub, or LinkedIn — I respond promptly to engineering
-                        opportunities and project inquiries.</p>
+            <div class="contact-wrapper">
+                <div class="contact-form-panel spotlight-card reveal-up">
+                    <h3 class="sub-heading">Send a Message</h3>
+                    <form class="contact-form" id="contact-form"
+                        action="https://formsubmit.co/jayakrushna1622@gmail.com" method="POST" novalidate>
+                        <input type="hidden" name="_subject" value="New Portfolio Contact Message!" />
+                        <input type="hidden" name="_captcha" value="false" />
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required minlength="2" />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5"
+                                placeholder="Share details about a role, internship, or collaboration..." required
+                                minlength="10"></textarea>
+                        </div>
+
+                        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+                        <button type="submit" class="btn btn-primary form-btn" id="form-submit-btn" data-magnetic>
+                            <span>Send Message</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </form>
                 </div>
-                <div class="contact-links">
-                    <div class="contact-card-row">
-                        <a href="mailto:jayakrushna1622@gmail.com" class="contact-card" id="contact-email">
-                            <div class="contact-icon email-icon">
+
+                <div class="contact-info-panel reveal-up">
+                    <p class="contact-text">
+                        Prefer direct outreach? Copy my email in one click or connect on GitHub and LinkedIn.
+                    </p>
+
+                    <div class="contact-links">
+                        <div class="contact-card-row">
+                            <a href="mailto:jayakrushna1622@gmail.com" class="contact-card spotlight-card"
+                                id="contact-email">
+                                <div class="contact-icon email-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                </div>
+                                <div class="contact-info">
+                                    <span class="contact-label">Email</span>
+                                    <span class="contact-val">jayakrushna1622@gmail.com</span>
+                                </div>
+                                <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18"
+                                    aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                            <button type="button" class="copy-btn spotlight-card" id="copy-email-btn"
+                                data-copy="jayakrushna1622@gmail.com" title="Copy email address"
+                                aria-label="Copy email address">
+                                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Phone contact intentionally omitted for user privacy -->
+
+                        <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
+                            class="contact-card spotlight-card" id="contact-github">
+                            <div class="contact-icon github-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="22" height="22">
                                     <path
-                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                    <polyline points="22,6 12,13 2,6" />
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                                 </svg>
                             </div>
                             <div class="contact-info">
-                                <span class="contact-label">Email</span>
-                                <span class="contact-val">jayakrushna1622@gmail.com</span>
+                                <span class="contact-label">GitHub</span>
+                                <span class="contact-val">github.com/JAYA-KRUSHNA</span>
                             </div>
-                            <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18">
+                            <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                                 <path d="M5 12h14M12 5l7 7-7 7" />
                             </svg>
                         </a>
-                        <button type="button" class="copy-btn" id="copy-email-btn" data-copy="jayakrushna1622@gmail.com"
-                            title="Copy email address" aria-label="Copy email address">
-                            <svg viewBox="0 0 24 24" width="16" height="16">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+
+                        <a href="https://linkedin.com/in/jaya-krushna-jayanthi" target="_blank"
+                            rel="noopener noreferrer" class="contact-card spotlight-card" id="contact-linkedin">
+                            <div class="contact-icon linkedin-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </div>
+                            <div class="contact-info">
+                                <span class="contact-label">LinkedIn</span>
+                                <span class="contact-val">linkedin.com/in/jaya-krushna-jayanthi</span>
+                            </div>
+                            <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
                             </svg>
-                        </button>
+                        </a>
                     </div>
 
-                    <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer"
-                        class="contact-card" id="contact-github">
-                        <div class="contact-icon github-icon">
-                            <svg viewBox="0 0 24 24" width="22" height="22">
-                                <path
-                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                            </svg>
+                    <div class="quick-resume-card spotlight-card">
+                        <div>
+                            <h4>One-Page Resume PDF</h4>
+                            <p>Clean, recruiter-ready summary of projects, internship, skills &amp; credentials.</p>
                         </div>
-                        <div class="contact-info">
-                            <span class="contact-label">GitHub</span>
-                            <span class="contact-val">github.com/JAYA-KRUSHNA</span>
+                        <div class="quick-resume-actions">
+                            <a href="Jaya_Krushna_Resume.pdf" download="Jaya_Krushna_Resume.pdf"
+                                class="btn btn-primary btn-sm">Download PDF</a>
+                            <a href="resume.html" class="btn btn-ghost btn-sm">Web View</a>
                         </div>
-                        <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
-
-                    <a href="https://linkedin.com/in/jaya-krushna-jayanthi" target="_blank" rel="noopener noreferrer"
-                        class="contact-card" id="contact-linkedin">
-                        <div class="contact-icon linkedin-icon">
-                            <svg viewBox="0 0 24 24" width="22" height="22">
-                                <path
-                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                                <rect x="2" y="9" width="4" height="12" />
-                                <circle cx="4" cy="4" r="2" />
-                            </svg>
-                        </div>
-                        <div class="contact-info">
-                            <span class="contact-label">LinkedIn</span>
-                            <span class="contact-val">linkedin.com/in/jaya-krushna-jayanthi</span>
-                        </div>
-                        <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Project Architecture & Details Modal -->
+    <!-- ══════════ PROJECT DETAILS MODAL (Problem -> Solution -> Architecture -> Impact) ══════════ -->
     <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true"
         aria-labelledby="modal-title">
-        <div class="modal-card">
-            <button class="modal-close" id="modal-close" aria-label="Close project details">
-                <svg viewBox="0 0 24 24" width="20" height="20">
+        <div class="modal-card" id="modal-card">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
@@ -891,18 +1086,56 @@
                 <p class="modal-subtitle" id="modal-subtitle"></p>
             </div>
             <div class="modal-body">
-                <p class="modal-desc" id="modal-desc"></p>
                 <div class="modal-metrics" id="modal-metrics"></div>
-                <div class="modal-highlights">
-                    <h4>Key Engineering Highlights</h4>
-                    <ul id="modal-highlights-list"></ul>
+
+                <div class="modal-case-grid">
+                    <div class="case-block">
+                        <h4>Problem</h4>
+                        <p id="modal-problem"></p>
+                    </div>
+                    <div class="case-block">
+                        <h4>Solution</h4>
+                        <p id="modal-solution"></p>
+                    </div>
+                    <div class="case-block">
+                        <h4>Architecture</h4>
+                        <p id="modal-architecture"></p>
+                    </div>
+                    <div class="case-block">
+                        <h4>Impact</h4>
+                        <p id="modal-impact"></p>
+                    </div>
                 </div>
+
                 <div class="modal-tech">
                     <h4>Technology Stack</h4>
                     <div class="modal-tech-tags" id="modal-tech-tags"></div>
                 </div>
             </div>
-            <div class="modal-footer" id="modal-links"></div>
+            <div class="modal-footer">
+                <div class="modal-nav-group">
+                    <button type="button" class="btn btn-ghost btn-sm" id="modal-prev">← Prev</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="modal-next">Next →</button>
+                </div>
+                <div class="modal-cta-group" id="modal-links"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ CTRL+K COMMAND PALETTE ══════════ -->
+    <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="cmd-input">
+        <div class="cmd-card">
+            <div class="cmd-search-row">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="cmd-input" placeholder="Type a command, section, or project name..."
+                    autocomplete="off" />
+                <kbd>ESC</kbd>
+            </div>
+            <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
         </div>
     </div>
 
@@ -910,12 +1143,22 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <footer class="footer">
-        <p>Designed &amp; Engineered by <strong>Jayanthi Jaya Krushna</strong></p>
-        <p class="footer-sub">B.Tech CSE (Data Science) · RGMCET, Nandyal · © 2026</p>
+        <div class="footer-inner">
+            <div>
+                <p>Designed &amp; Engineered by <strong>Jayanthi Jaya Krushna</strong></p>
+                <p class="footer-sub">B.Tech CSE (Data Science) · RGMCET, Nandyal · © 2026</p>
+            </div>
+            <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top">
+                <span>Back to Top</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <polyline points="18 15 12 9 6 15" />
+                </svg>
+            </a>
+        </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>

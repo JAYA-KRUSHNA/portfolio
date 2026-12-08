@@ -114,10 +114,22 @@
         ul { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.25rem; }
         .skills-list { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.89rem; }
         .skills-list strong { color: #0f172a; }
+        @page { size: letter; margin: 0.28in 0.44in; }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; font-size: 9.6pt; line-height: 1.32; }
             .toolbar { display: none; }
-            .sheet { box-shadow: none; padding: 0.4in 0.5in; max-width: 100%; border-radius: 0; }
+            .sheet { box-shadow: none; padding: 0; max-width: 100%; border-radius: 0; }
+            .header { padding-bottom: 0.35rem; margin-bottom: 0.48rem; }
+            .header h1 { font-size: 1.38rem; margin-bottom: 0.16rem; }
+            .header-links { font-size: 0.78rem; }
+            section { margin-bottom: 0.46rem; }
+            h2 { font-size: 0.78rem; margin-bottom: 0.26rem; padding-bottom: 0.12rem; }
+            p, li, .skills-list { font-size: 0.76rem; line-height: 1.32; }
+            .item-title, .item-sub, .item-meta, .project-head { font-size: 0.78rem; }
+            .project-block { margin-bottom: 0.34rem; }
+            .project-head { margin-bottom: 0.16rem; }
+            ul { gap: 0.1rem; }
+            .skills-list { gap: 0.12rem; }
         }
         @media (max-width: 640px) {
             .sheet { padding: 1.5rem 1.25rem; }

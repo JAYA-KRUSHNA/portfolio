@@ -1,11 +1,11 @@
-/* ========================================================
-   JAYA KRUSHNA PORTFOLIO — SCRIPT.JS
-   Real Projects Data · Flagships · Filter & Search · Modal
-   Three.js · Magnetic Cursor · Scroll Progress · Reveal
-======================================================== */
+/* ===================================================================
+   JAYA KRUSHNA PORTFOLIO — script.js
+   Modular Vanilla JS · Three.js r134 · Spotlight · Theme Toggle
+   Animated Timeline · CGPA Ring · Project Modal · Ctrl+K Palette
+=================================================================== */
 'use strict';
 
-// ─── VERIFIED PROJECTS DATA (Resume + github.com/JAYA-KRUSHNA) ───
+// ─── 1. VERIFIED PROJECTS DATA (Resume + github.com/JAYA-KRUSHNA) ───
 const PROJECTS = [
   {
     id: 'advitiyans',
@@ -15,22 +15,24 @@ const PROJECTS = [
     category: 'fullstack',
     categoryLabel: 'Full-Stack & AWS Cloud',
     flagship: true,
-    theme: 'purple',
+    pushedAt: '2026-08-02',
     badgeText: 'Resume Flagship · 4,000+ Users',
-    summary:
-      'Production full-stack academic and employability platform adopted by 4,000+ students and 100+ faculty at RGMCET with multi-role access control, automated LeetCode/GitHub rolling cron sync, and HOD CGPA & placement analytics dashboards.',
     highlightChip: '4,000+ Students · 100+ Faculty · AWS Cloud',
+    summary:
+      'Full-stack academic and employability platform adopted by 4,000+ students and 100+ faculty at RGMCET with multi-role access control, rolling LeetCode/GitHub sync, and live HOD CGPA analytics.',
     metrics: [
       { value: '4,000+', label: 'Students Served' },
       { value: '100+', label: 'Faculty Users' },
-      { value: '11 Tables', label: 'PostgreSQL RDS Schema' },
+      { value: '11 Tables', label: 'PostgreSQL RDS' },
     ],
-    highlights: [
-      'Built a full-stack academic & placement platform on AWS (Lambda, API Gateway, RDS PostgreSQL 16, S3, CloudFront) with AWS Cognito JWT multi-role access control.',
-      'Automated LeetCode and GitHub profile synchronization with a rolling cron strategy for large-scale daily data refresh.',
-      'Engineered HOD dashboards with live CGPA analytics, placement eligibility filters, weighted employability score calculation, and department-scoped reporting.',
-      'Structured as an npm workspaces monorepo with shared Zod validation schemas across React 19 + Vite frontend, Express Lambda backend, and AWS CDK v2 IaC.',
-    ],
+    problem:
+      'Departments lacked unified visibility into student CGPA trends, coding activity across LeetCode/GitHub, and placement readiness across thousands of students.',
+    solution:
+      'Built a centralized Student 360° platform featuring role-based access control, automated profile synchronization via a rolling cron strategy, and department-scoped HOD analytics.',
+    architecture:
+      'npm workspaces monorepo with React 19 + Vite + Recharts SPA on CloudFront/S3, Express.js Lambda API via API Gateway, PostgreSQL 16 RDS, AWS Cognito JWT triggers, and AWS CDK v2.',
+    impact:
+      'Adopted in production by 4,000+ students and 100+ faculty at RGMCET with weighted employability scoring and real-time placement filtering.',
     tech: ['React 19', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'AWS Cognito', 'AWS CDK', 'CloudFront', 'Recharts'],
     github: 'https://github.com/JAYA-KRUSHNA/Advitiyans',
     live: 'https://d1r0k8fn16z5du.cloudfront.net/#/',
@@ -43,21 +45,24 @@ const PROJECTS = [
     category: 'ai-ml',
     categoryLabel: 'MLOps & Predictive ML',
     flagship: true,
-    theme: 'cyan',
+    pushedAt: '2026-09-16',
     badgeText: 'Resume Flagship · 0.888 AUC-ROC',
+    highlightChip: '0.888 AUC-ROC · 1.4M+ Rows · 74 Pytest Tests',
     summary:
-      'LightGBM failure-prediction model trained on 1.4M+ hourly telemetry records with 68 engineered features to prioritize weekly maintenance visits across 320 LoRaWAN gateways — catching 67% more failures than the 3-Sigma baseline and cutting costs by €2,400.',
-    highlightChip: '0.888 AUC-ROC · 1.4M+ Telemetry Rows · 74 Tests',
+      'LightGBM failure-prediction model on 1.4M+ hourly telemetry records with 68 engineered features across 320 LoRaWAN gateways — catching 67% more failures than the 3-Sigma baseline and saving €2,400.',
     metrics: [
       { value: '0.888', label: 'AUC-ROC Score' },
-      { value: '+67%', label: 'Failures Caught vs 3σ' },
-      { value: '€2,400', label: 'Cost Saved / Window' },
+      { value: '+67%', label: 'Caught vs 3σ' },
+      { value: '€2,400', label: 'Cost Saved' },
     ],
-    highlights: [
-      'Trained a cost-weighted LightGBM classifier over 1.4M+ hourly telemetry records across 320 LoRaWAN gateways using 68 domain-engineered features and GroupKFold CV.',
-      'Implemented a complete MLOps pipeline with JSONL experiment tracking, KS-test statistical/schema/volume drift detection, pre-prediction validation gates, model versioning, and instant symlink rollback.',
-      'Built an interactive Plotly HTML health dashboard with cost waterfall, feature importance, risk curves, and gateway heatmaps; verified by 74 passing Pytest tests and GitHub Actions CI in Docker.',
-    ],
+    problem:
+      'Silent LoRaWAN gateway failures cost €600/week in penalties, while limited engineering bandwidth allows only 15 field visits per week across 320 active gateways.',
+    solution:
+      'Trained a cost-weighted LightGBM classifier across 68 domain features (connectivity, reboots, LoRa radio, meter reads, trends) to rank weekly maintenance priorities.',
+    architecture:
+      'Dockerized Python 3.12 pipeline with GroupKFold CV, JSONL experiment tracking, KS-test statistical/schema drift detection, pre-prediction validation gates, symlink model rollback, Plotly dashboard, and 74 Pytest tests.',
+    impact:
+      'Achieved 0.888 AUC-ROC, caught 67% more failing gateways than the 3-Sigma baseline, and reduced two-week operational costs from €79,800 to €77,400 (-€2,400).',
     tech: ['Python 3.12', 'LightGBM', 'Scikit-learn', 'Pandas', 'NumPy', 'SciPy', 'Plotly', 'Docker', 'GitHub Actions', 'Pytest'],
     github: 'https://github.com/JAYA-KRUSHNA/LPDG',
     video: 'https://drive.google.com/file/d/1t16ZdhUe7f13UEZwGnr8QrenM8gmgXX2/view?usp=sharing',
@@ -69,19 +74,23 @@ const PROJECTS = [
     subtitle: 'e-Governance & Direct Benefit Transfer Administration Platform',
     category: 'fullstack',
     categoryLabel: 'Infosys Internship · Java',
-    summary:
-      'Production-grade e-Governance platform for administering government subsidies, Direct Benefit Transfers (DBT), automated eligibility scoring, and multi-stage workflow verification with interactive analytics.',
+    pushedAt: '2026-09-20',
     highlightChip: 'Infosys Springboard 7.0 · Java Spring Boot',
+    summary:
+      'Enterprise e-Governance platform for administering government subsidies, Direct Benefit Transfers (DBT), automated eligibility scoring, and multi-stage verification with data visualizations.',
     metrics: [
-      { value: 'Spring 3.3', label: 'Backend Microservices' },
-      { value: 'JWT RBAC', label: 'Multi-Stage Security' },
-      { value: 'Tableau/MPL', label: 'Data Visualizations' },
+      { value: 'Spring 3.3', label: 'Java Backend' },
+      { value: 'JWT RBAC', label: 'Workflow Security' },
+      { value: 'Tableau / MPL', label: 'Analytics' },
     ],
-    highlights: [
-      'Developed visual analytics dashboards with Matplotlib and Tableau during the Infosys Springboard 7.0 Data Visualization Internship.',
-      'Built on Java 17+ & Spring Boot 3.3.3 with stateless JWT RBAC via Spring Security, Spring Data JPA / Hibernate, MySQL, and Swagger OpenAPI 3.0.',
-      'Supports automated eligibility scoring, Excel/PDF report exports (Apache POI & OpenPDF), and Chart.js administrative monitoring.',
-    ],
+    problem:
+      'Public subsidy administration requires transparent eligibility scoring, multi-stage approvals, and accessible analytics across beneficiary disbursements.',
+    solution:
+      'Built an end-to-end DBT workflow system with automated eligibility rules, role-scoped approvals, exportable reports, and interactive Matplotlib/Tableau visual dashboards.',
+    architecture:
+      'Java 17+ & Spring Boot 3.3.3 microservices with Spring Security (JWT RBAC), Spring Data JPA / Hibernate, MySQL, Swagger OpenAPI 3.0, Tailwind CSS, Chart.js, Apache POI, and OpenPDF.',
+    impact:
+      'Delivered during the Infosys Springboard 7.0 Data Visualization Internship, turning complex subsidy records into clear administrative insights and Excel/PDF reports.',
     tech: ['Java', 'Spring Boot', 'Spring Security', 'MySQL', 'Matplotlib', 'Tableau', 'Chart.js', 'Tailwind CSS'],
     github: 'https://github.com/JAYA-KRUSHNA/government-subsidy',
   },
@@ -92,19 +101,23 @@ const PROJECTS = [
     subtitle: 'Intelligent Civic Complaint Prioritization System',
     category: 'ai-ml',
     categoryLabel: 'AI / NLP & Full-Stack',
-    summary:
-      'AI-powered civic complaint management platform featuring 3-layer classification (rule-based + TF-IDF ML), multi-factor severity assessment, Civic Impact Priority Scoring (0–100), and duplicate clustering.',
+    pushedAt: '2026-09-23',
     highlightChip: '30+ FastAPI Endpoints · 12 DB Models',
+    summary:
+      'AI-powered civic complaint platform combining 3-layer text classification, severity scoring (0–10), Civic Impact Priority Scoring (0–100), duplicate detection, and greedy incident clustering.',
     metrics: [
-      { value: '12 Categories', label: '3-Layer AI Classifier' },
+      { value: '12 Categories', label: '3-Layer AI' },
       { value: '0–100', label: 'Civic Impact Score' },
       { value: '30+ APIs', label: 'FastAPI + RBAC' },
     ],
-    highlights: [
-      'Implemented 3-layer complaint classification combining 12-category rule analysis with TF-IDF + Logistic Regression / SVM / Random Forest models.',
-      'Built severity scoring (0–10), urgency & safety-risk detection, TF-IDF cosine similarity for duplicate detection, and greedy incident clustering.',
-      'Engineered a FastAPI + PostgreSQL + SQLAlchemy + Alembic backend (4 RBAC roles) paired with a React + TypeScript + Recharts glassmorphic dashboard.',
-    ],
+    problem:
+      'Municipal teams receive high volumes of unstructured civic complaints and duplicates, delaying urgent safety and infrastructure interventions.',
+    solution:
+      'Automated complaint triage on submission using multi-model NLP classification, safety/urgency flagging, TF-IDF duplicate detection, and incident clustering.',
+    architecture:
+      'FastAPI REST backend (30+ endpoints, 12 SQLAlchemy models, PostgreSQL, Alembic, JWT RBAC) paired with TF-IDF + Logistic Regression/SVM/Random Forest and a React + TypeScript + Recharts dashboard.',
+    impact:
+      'Ranks officer priority queues automatically across 8 weighted impact factors and surfaces category-level civic analytics.',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Scikit-learn', 'React', 'TypeScript', 'Tailwind CSS', 'Docker'],
     github: 'https://github.com/JAYA-KRUSHNA/Complaint-analyser',
   },
@@ -115,19 +128,23 @@ const PROJECTS = [
     subtitle: 'Evidence-Driven Auditing & Auto-Repair of ML Pipelines',
     category: 'ai-ml',
     categoryLabel: 'ML Research & Auditing',
-    summary:
-      'Automated auditing framework that trains real models on public/CSV datasets, detects 7 classes of data leakage and evaluation flaws with evidence, and automatically repairs ML pipelines with before/after comparisons.',
+    pushedAt: '2026-11-14',
     highlightChip: '7 Audit Modules · Auto-Repair · Benchmark Lab',
+    summary:
+      'Automated auditing framework that trains real models on public or CSV datasets, detects 7 types of data leakage and evaluation integrity issues, and generates repaired pipelines.',
     metrics: [
-      { value: '7 Modules', label: 'Leakage & Integrity Audits' },
-      { value: '6 Datasets', label: 'OpenML / UCI / Sklearn' },
-      { value: 'JSON/HTML', label: 'Evidence Reports' },
+      { value: '7 Modules', label: 'Leakage Audits' },
+      { value: '6 Datasets', label: 'OpenML / UCI' },
+      { value: 'JSON / HTML', label: 'Evidence Reports' },
     ],
-    highlights: [
-      'Covers 7 audit checks: target leakage, preprocessing leakage, split contamination, split strategy, performance anomalies, evaluation integrity, and data quality.',
-      'Generates and executes corrected scikit-learn pipelines so users can inspect before-vs-after metric changes.',
-      'Includes a 7-page interactive Streamlit UI, SQLAlchemy persistence, Benchmark Lab for auditor precision/recall, and Pytest verification.',
-    ],
+    problem:
+      'Silent data leakage (preprocessing before split, target leakage, row overlap, wrong split strategy) inflates ML evaluation scores and causes production failures.',
+    solution:
+      'Built an automated auditor that inspects data/code patterns, attaches quantitative evidence to findings, and synthesizes corrected scikit-learn pipelines.',
+    architecture:
+      '7-page Streamlit dashboard backed by modular Python audit engines, scikit-learn training pipelines, Plotly charts, SQLAlchemy/SQLite persistence, Benchmark Lab, and Pytest suite.',
+    impact:
+      'Measures its own detection precision/recall via controlled corruption benchmarks and outputs side-by-side before/after metrics with HTML/JSON audit reports.',
     tech: ['Python', 'Streamlit', 'Scikit-learn', 'Pandas', 'NumPy', 'Plotly', 'SQLAlchemy', 'SQLite', 'Pytest'],
     github: 'https://github.com/JAYA-KRUSHNA/Evidence-Driven-Automated-Auditing-and-Repair-of-Machine-Learning-Evaluation-Pipelines',
   },
@@ -138,19 +155,23 @@ const PROJECTS = [
     subtitle: 'Real-Time Emergency Service Locator & Turn-by-Turn Routing',
     category: 'fullstack',
     categoryLabel: 'Geospatial Web App',
-    summary:
-      'Real-time emergency locator built with Next.js 16 and Leaflet, querying OpenStreetMap Overpass API with multi-mirror failover and OSRM for genuine turn-by-turn driving navigation without proprietary API keys.',
+    pushedAt: '2026-10-14',
     highlightChip: 'OSM Overpass Failover · OSRM Navigation HUD',
+    summary:
+      'Real-time emergency locator built with Next.js 16 and Leaflet, querying OpenStreetMap Overpass API with multi-mirror failover and OSRM for genuine turn-by-turn driving navigation.',
     metrics: [
-      { value: '8 Services', label: 'Hospitals, Police, Fire...' },
+      { value: '8 Services', label: 'Hospitals, Police, Fire' },
       { value: '1–20 km', label: 'Dynamic GPS Radius' },
-      { value: 'OSRM', label: 'Turn-by-Turn Routing' },
+      { value: 'OSRM', label: 'Turn-by-Turn Nav' },
     ],
-    highlights: [
-      'Queries OpenStreetMap Overpass API across 3 failover mirrors for hospitals, ambulances, police, fire stations, and 24/7 pharmacies.',
-      'Integrates OSRM driving route geometry, ETA calculations, and a full-screen step-by-step live navigation HUD.',
-      'Features custom pulsing Leaflet markers, multi-category filters, and sorting by nearest distance or fastest travel time.',
-    ],
+    problem:
+      'Finding nearby emergency facilities with live turn-by-turn routing often depends on expensive proprietary map APIs.',
+    solution:
+      'Engineered a 100% open-data emergency locator querying OpenStreetMap Overpass across 3 failover mirrors with OSRM driving directions and a live navigation HUD.',
+    architecture:
+      'Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Leaflet interactive markers, multi-mirror Overpass queries, and OSRM step-by-step route geometry.',
+    impact:
+      'Covers 8 critical service categories within adjustable 1–20 km GPS radii with sorting by nearest distance or fastest travel time.',
     tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Leaflet', 'OSRM', 'OpenStreetMap API'],
     github: 'https://github.com/JAYA-KRUSHNA/emergency_service_locator',
   },
@@ -161,19 +182,23 @@ const PROJECTS = [
     subtitle: 'AI-Powered Personalized Learning Platform',
     category: 'ai-ml',
     categoryLabel: 'Deep Learning · EdTech',
-    summary:
-      'Intelligent learning platform powered by 5 TensorFlow.js neural networks delivering real-time student level classification, weak-area detection, NLP text analysis, quiz analytics, and Admin/Student portals.',
+    pushedAt: '2026-04-26',
     highlightChip: '5 TensorFlow.js Neural Networks · Supabase',
+    summary:
+      'Intelligent learning platform powered by 5 TensorFlow.js neural networks delivering student level classification, weak-area detection, NLP difficulty analysis, quizzes, and RBAC portals.',
     metrics: [
-      { value: '5 Models', label: 'TensorFlow.js Neural Nets' },
+      { value: '5 Models', label: 'TensorFlow.js Nets' },
       { value: 'OTP + JWT', label: 'Role-Based Auth' },
-      { value: 'NLP', label: 'Difficulty & Topic Analysis' },
+      { value: 'NLP', label: 'Topic & Difficulty' },
     ],
-    highlights: [
-      'Runs 5 client/server TensorFlow.js neural network models for personalized performance insights and learning-path progression.',
-      'Includes an interactive Quiz System, peer Reference Library, and an NLP Text Analyzer for topic and difficulty estimation.',
-      'Secured with 6-digit SMTP OTP verification, password reset flows, JWT middleware, and Student/Admin/SuperAdmin RBAC on Supabase PostgreSQL.',
-    ],
+    problem:
+      'Static learning portals treat every student identically instead of diagnosing weak topics and adapting study paths in real time.',
+    solution:
+      'Integrated 5 TensorFlow.js neural networks alongside quizzes, a peer reference library, and an NLP text analyzer for personalized difficulty feedback.',
+    architecture:
+      'Next.js 14, TypeScript, Tailwind CSS, TensorFlow.js 4.22, Supabase PostgreSQL, SMTP 6-digit OTP verification, and JWT cookie auth for Student/Admin/SuperAdmin.',
+    impact:
+      'Delivers real-time adaptive learning insights, platform-wide admin analytics, and visual progression from Foundation to Mastery.',
     tech: ['Next.js 14', 'TypeScript', 'TensorFlow.js', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'JWT'],
     github: 'https://github.com/JAYA-KRUSHNA/edutech',
   },
@@ -184,20 +209,24 @@ const PROJECTS = [
     subtitle: 'AI Latent Interest Inference & Tech Reels Recommender',
     category: 'ai-ml',
     categoryLabel: 'Autonomous AI Agent',
-    summary:
-      'Autonomous recommendation agent that analyzes short-form watch telemetry, filters shallow clickbait via an Anti-Hype Disqualification Gate, and computes a 5-Factor Affinity Score to recommend engineering Reels.',
+    pushedAt: '2026-08-18',
     highlightChip: '5-Factor Affinity Scorer · Live on Vercel',
+    summary:
+      'Autonomous recommendation agent that inspects watch telemetry, disqualifies clickbait via an Anti-Hype Gate, and ranks engineering Reels using a 5-Factor Affinity Scoring engine.',
     metrics: [
-      { value: '5 Factors', label: 'Content-Aware Scoring' },
+      { value: '5 Factors', label: 'Content-Aware Score' },
       { value: 'Anti-Hype', label: 'Clickbait Gate' },
-      { value: 'Vercel', label: 'Live Deployment' },
+      { value: 'Vercel', label: 'Live App' },
     ],
-    highlights: [
-      'Extracts latent engineering interests from watch telemetry rather than falling for surface keyword traps.',
-      'Evaluates candidate tech reels using category, tag Jaccard overlap, semantic transcript correlation, format intent, and cluster convergence.',
-      'Outputs transparent recommendation reasoning and difficulty calibration via a live Next.js + TypeScript web interface.',
-    ],
-    tech: ['Next.js', 'TypeScript', 'CSS', 'Gemini AI', 'Recommender Systems', 'Vercel'],
+    problem:
+      'Naive keyword recommenders trap students in shallow memes and clickbait instead of inferring deeper software engineering career interests.',
+    solution:
+      'Built a multi-stage signal extraction and cross-reel cluster convergence engine with an explicit Anti-Hype Disqualification Gate.',
+    architecture:
+      'Next.js + TypeScript web interface evaluating category resonance, Jaccard tag overlap, semantic transcript correlation, format intent, and cluster alignment.',
+    impact:
+      'Deployed live on Vercel, explaining each engineering Reel recommendation with transparent affinity reasoning and difficulty calibration.',
+    tech: ['Next.js', 'TypeScript', 'Gemini AI', 'Recommender Systems', 'CSS', 'Vercel'],
     github: 'https://github.com/JAYA-KRUSHNA/promptwars',
     live: 'https://promptwars-beige.vercel.app',
   },
@@ -208,19 +237,23 @@ const PROJECTS = [
     subtitle: 'AI-Powered Academic Timetable Generator',
     category: 'fullstack',
     categoryLabel: 'Optimization & Full-Stack',
-    summary:
-      'Constraint-based scheduling engine using a 4-phase Scored Constraint Satisfaction Problem (CSP) solver and 200-iteration swap optimization to generate conflict-free academic timetables.',
+    pushedAt: '2026-03-05',
     highlightChip: 'Scored CSP · 200-Pass Swap Optimization',
+    summary:
+      'Constraint-based scheduling engine running a 4-phase Scored Constraint Satisfaction Problem (CSP) solver and 200-iteration swap optimization to generate conflict-free schedules.',
     metrics: [
-      { value: '0 Conflicts', label: 'Faculty / Room / Section' },
-      { value: '6 Weights', label: 'Slot Quality Scoring' },
-      { value: '3 Roles', label: 'Student / Faculty / Admin' },
+      { value: '0 Conflicts', label: 'Faculty & Room' },
+      { value: '6 Weights', label: 'Scored CSP' },
+      { value: '200 Passes', label: 'Swap Optimizer' },
     ],
-    highlights: [
-      'Executes a 4-phase Scored CSP pipeline (Labs → Theory → Free Periods → Optimization) followed by a 200-iteration swap pass.',
-      'Scores slots across 6 constraints: Day Spread (+50), No Same-Day Repeat (−100), Time Preference (+15), Anti-Clustering (+10), Load Balance (+8), and Room Consistency (+3).',
-      'Built with Next.js 15, TypeScript, SQLite (better-sqlite3), Prisma schema, JWT + OTP auth, Framer Motion, and Docker.',
-    ],
+    problem:
+      'Manual university timetable creation frequently produces faculty clashes, room double-bookings, and uneven daily subject clustering.',
+    solution:
+      'Implemented a 4-phase solver (Labs → Theory → Free Periods → Optimization) followed by 200 swap iterations scoring every slot across 6 weighted constraints.',
+    architecture:
+      'Next.js 15 (App Router), TypeScript, SQLite via better-sqlite3, Prisma schema, JWT + bcrypt + OTP auth for 3 roles, Framer Motion, and Docker.',
+    impact:
+      'Guarantees zero faculty, room, lab, and section conflicts while enforcing day spread (+50), no same-day repeat (-100), and room consistency.',
     tech: ['Next.js 15', 'TypeScript', 'SQLite', 'Prisma', 'Scored CSP', 'JWT', 'Framer Motion', 'Docker'],
     github: 'https://github.com/JAYA-KRUSHNA/TIME-TABLE-GENERATOR',
   },
@@ -231,19 +264,23 @@ const PROJECTS = [
     subtitle: 'Smart Law Enforcement & Vehicle Inspection System',
     category: 'cv-3d',
     categoryLabel: 'AI / Computer Vision',
-    summary:
-      'AI traffic monitoring and vehicle inspection platform leveraging deep learning and computer vision to detect vehicles, flag violations, and stream insights to a real-time enforcement dashboard.',
+    pushedAt: '2026-02-18',
     highlightChip: 'Computer Vision · FastAPI + Next.js',
+    summary:
+      'AI-based traffic monitoring and vehicle inspection platform combining computer vision and deep learning models to detect vehicles, flag violations, and update an enforcement dashboard.',
     metrics: [
       { value: 'Real-Time', label: 'Vehicle Detection' },
-      { value: 'FastAPI', label: 'ML Inference API' },
-      { value: 'Supabase', label: 'Violation Records' },
+      { value: 'FastAPI', label: 'Inference API' },
+      { value: 'Supabase', label: 'Violation Logs' },
     ],
-    highlights: [
-      'Combines a Next.js + TypeScript web interface with a Python FastAPI + TensorFlow computer vision inference backend.',
-      'Detects vehicles and identifies potential traffic violations from visual streams to assist inspection workflows.',
-      'Stores inspection logs and analytics in Supabase for law-enforcement monitoring.',
-    ],
+    problem:
+      'Manual roadside traffic inspection struggles to monitor dense traffic streams and record potential violations consistently.',
+    solution:
+      'Built an automated vehicle detection and violation inspection pipeline paired with an interactive law-enforcement web dashboard.',
+    architecture:
+      'Next.js + TypeScript frontend connected to a Python FastAPI + TensorFlow inference service with Supabase persistence.',
+    impact:
+      'Streams real-time vehicle detection and violation inspection records into a unified monitoring view.',
     tech: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'TensorFlow', 'Supabase'],
     github: 'https://github.com/JAYA-KRUSHNA/SLEVIS',
   },
@@ -254,19 +291,23 @@ const PROJECTS = [
     subtitle: 'Smart Fertilizer Management & Soil Analytics System',
     category: 'ai-ml',
     categoryLabel: 'Machine Learning · AgriTech',
-    summary:
-      'AI-powered agriculture platform comparing Random Forest, SVR, and Linear Regression across soil and environmental parameters to deliver precise fertilizer recommendations with 3D visualizations and PWA support.',
+    pushedAt: '2026-02-18',
     highlightChip: '10,000+ Samples · Model Comparison · PWA',
+    summary:
+      'ML agriculture web app comparing Random Forest, SVR, and Linear Regression on soil and climate features to recommend optimal fertilizers with 3D Three.js visualizations and PWA support.',
     metrics: [
       { value: '3 Models', label: 'RF, SVR & Linear Reg' },
       { value: '10,000+', label: 'Agri Samples' },
-      { value: '3D + PWA', label: 'Three.js & Offline Ready' },
+      { value: '3D + PWA', label: 'Offline Ready' },
     ],
-    highlights: [
-      'Analyzes soil NPK properties, crop types, and environmental variables using scikit-learn models with feature importance breakdowns.',
-      'Includes an interactive Three.js agricultural scene, Chart.js & Plotly analytics, and SQLite prediction history tracking.',
-      'Built as a WCAG 2.1 AA-focused Progressive Web App backed by Flask and ready for Docker/Gunicorn deployment.',
-    ],
+    problem:
+      'Improper fertilizer selection degrades soil health, wastes resources, and lowers agricultural crop yields.',
+    solution:
+      'Trained scikit-learn models across soil properties, crop types, and environmental variables with side-by-side model comparison and feature importance charts.',
+    architecture:
+      'Python + Flask backend, scikit-learn / Pandas / NumPy, SQLite history storage, Chart.js + Plotly dashboards, Three.js agricultural scene, and PWA support.',
+    impact:
+      'Provides instant fertilizer recommendations, prediction history tracking, and exportable reports in an accessible responsive UI.',
     tech: ['Python', 'Flask', 'Scikit-learn', 'Pandas', 'NumPy', 'SQLite', 'Three.js', 'Chart.js', 'Plotly'],
     github: 'https://github.com/JAYA-KRUSHNA/fertilizer_prediction',
   },
@@ -277,19 +318,23 @@ const PROJECTS = [
     subtitle: 'Cyber Overdrive — 3D Arcade Highway Racing Game',
     category: 'cv-3d',
     categoryLabel: '3D WebGL & Web Audio',
-    summary:
-      'High-octane 3D cyberpunk arcade highway racer engineered for 60–120 FPS using Three.js object pooling, zero-allocation render loops, 4 customizable hypercars, and 100% procedural Web Audio synthesis.',
+    pushedAt: '2026-09-26',
     highlightChip: '60–120 FPS Object Pooling · Procedural Audio',
+    summary:
+      'High-octane 3D cyberpunk arcade highway racing game engineered for 60–120 FPS using Three.js object pooling, zero-allocation render loops, 4 hypercars, and procedural Web Audio synthesis.',
     metrics: [
-      { value: '120 FPS', label: 'Zero-Alloc Render Loop' },
-      { value: '4 Cars', label: '360° 3D Showroom' },
-      { value: '0 Assets', label: '100% Web Audio Synth' },
+      { value: '120 FPS', label: 'Zero-Alloc Loop' },
+      { value: '4 Cars', label: '360° Showroom' },
+      { value: '0 Assets', label: 'Web Audio Synth' },
     ],
-    highlights: [
-      'Eliminates garbage-collection frame drops with pre-allocated particle buffers and object pooling for road segments, traffic, and collectibles.',
-      'Features 6-speed transmission RPM physics, drifting with tire smoke, nitro overdrive FOV distortion, near-miss multipliers, and 4 camera angles.',
-      'Synthesizes supercar engine revs, turbo blow-off hiss, tire screeches, and a synthwave soundtrack procedurally via the Web Audio API.',
-    ],
+    problem:
+      'Browser 3D games often stutter from runtime garbage collection allocations and external audio loading delays.',
+    solution:
+      'Implemented full object pooling for road segments, traffic, and particle trails with zero per-frame allocations and 100% procedural Web Audio.',
+    architecture:
+      'Vanilla ES6+ JavaScript, Three.js scene with 4 camera views, 6-speed transmission RPM physics, drifting/nitro mechanics, and multi-oscillator Web Audio synthesizer.',
+    impact:
+      'Delivers instant-load 60–120 FPS gameplay with customizable hypercars, smart lane-switching traffic, and zero external audio asset requests.',
     tech: ['Three.js', 'JavaScript ES6+', 'Web Audio API', 'HTML5', 'CSS3'],
     github: 'https://github.com/JAYA-KRUSHNA/car-game',
   },
@@ -300,53 +345,50 @@ const PROJECTS = [
     subtitle: 'Smart Library Management System',
     category: 'fullstack',
     categoryLabel: 'Web Application',
-    summary:
-      'Full-stack library management platform with dedicated admin and student portals, secure authentication, book cataloging, borrowing/returning workflows, due-date tracking, and automated email alerts.',
+    pushedAt: '2025-10-29',
     highlightChip: 'Admin & Student Portals · Email Alerts',
+    summary:
+      'Full-stack library management platform with dedicated admin and student portals, authentication, book cataloging, borrowing/returning workflows, due-date tracking, and automated email notifications.',
     metrics: [
       { value: '2 Portals', label: 'Admin & Student' },
       { value: 'Flask', label: 'Python Backend' },
-      { value: 'SQLite', label: 'Inventory & Loans' },
+      { value: 'SQLite', label: 'Loan Tracking' },
     ],
-    highlights: [
-      'Provides separate administrative cataloging controls and student book-discovery/borrowing workflows.',
-      'Tracks due dates, lending history, and automated email notifications for upcoming or overdue returns.',
-      'Built with Python Flask, SQLite, and responsive HTML/CSS/JavaScript.',
-    ],
+    problem:
+      'Manual library spreadsheets make book availability lookup, lending workflows, and overdue reminders slow and error-prone.',
+    solution:
+      'Created role-separated Admin and Student portals with due-date tracking and automated return-reminder emails.',
+    architecture:
+      'Python Flask web server with SQLite persistence and responsive HTML5/CSS3/JavaScript templates.',
+    impact:
+      'Streamlines campus library cataloging, borrowing/returning, and timely student notifications.',
     tech: ['Python', 'Flask', 'SQLite', 'HTML5', 'CSS3', 'JavaScript'],
     github: 'https://github.com/JAYA-KRUSHNA/Smart_Library',
   },
 ];
 
-// ─── GITHUB SVG ICON HELPER ───────────────────────────────
-const GITHUB_SVG = `<svg viewBox="0 0 24 24" width="13" height="13"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
-const EXTERNAL_SVG = `<svg viewBox="0 0 24 24" width="13" height="13"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+// ─── ICON CONSTANTS ────────────────────────────────────────
+const GITHUB_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
+const EXTERNAL_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
-// ─── LOADER ───────────────────────────────────────────────
-(function initLoader() {
-  const loader = document.getElementById('loader');
-  const fill = document.getElementById('loader-fill');
-  if (!loader || !fill) return;
-  let w = 0;
-  const iv = setInterval(() => {
-    w += 20 + Math.random() * 18;
-    if (w >= 100) {
-      w = 100;
-      clearInterval(iv);
-      setTimeout(() => loader.classList.add('done'), 260);
-    }
-    fill.style.width = w + '%';
-  }, 55);
-})();
+let threeUpdateTheme = null;
+let currentVisibleIds = PROJECTS.map((p) => p.id);
+let activeModalIndex = 0;
+let lastFocusedElement = null;
 
-// ─── INIT ON DOM READY ────────────────────────────────────
+// ─── BOOTSTRAP ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initLoader();
+  initTheme();
   renderFlagships();
-  renderProjects('all', '');
+  renderProjects('all', '', 'featured');
   initProjectFilters();
   initModal();
+  initCommandPalette();
   initThree();
   initCursor();
+  initMagneticButtons();
+  initSpotlights();
   initNavbar();
   initScrollProgress();
   initHamburger();
@@ -354,11 +396,57 @@ document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initCounters();
   initTilt();
+  initTimelineProgress();
+  initCGPARing();
   initActiveNav();
+  initContactForm();
   initCopyButtons();
 });
 
-// ─── RENDER FLAGSHIP PROJECTS ─────────────────────────────
+// ─── 2. PRELOADER ──────────────────────────────────────────
+function initLoader() {
+  const loader = document.getElementById('loader');
+  const fill = document.getElementById('loader-fill');
+  if (!loader || !fill) return;
+  let w = 0;
+  const iv = setInterval(() => {
+    w += 24 + Math.random() * 20;
+    if (w >= 100) {
+      w = 100;
+      clearInterval(iv);
+      setTimeout(() => loader.classList.add('done'), 220);
+    }
+    fill.style.width = w + '%';
+  }, 45);
+}
+
+// ─── 3. DARK / LIGHT THEME TOGGLE ──────────────────────────
+function initTheme() {
+  const toggle = document.getElementById('theme-toggle');
+  const meta = document.getElementById('theme-color-meta');
+  if (!toggle) return;
+
+  const syncState = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-pressed', String(theme === 'light'));
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8ff' : '#06060e');
+    if (typeof threeUpdateTheme === 'function') threeUpdateTheme(theme);
+  };
+
+  syncState(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('jk-theme', next);
+    } catch {}
+    syncState(next);
+    showToast(`Switched to ${next} theme`);
+  });
+}
+
+// ─── 4. FLAGSHIP & PROJECT CATALOG ─────────────────────────
 function renderFlagships() {
   const container = document.getElementById('flagship-grid');
   if (!container) return;
@@ -367,21 +455,21 @@ function renderFlagships() {
   container.innerHTML = flagships
     .map(
       (p) => `
-      <article class="flagship-card ${p.theme === 'cyan' ? 'cyan-theme' : ''}" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title} details">
+      <article class="flagship-card spotlight-card" data-project-id="${p.id}" data-cursor-label="Inspect" tabindex="0" role="button" aria-label="Inspect ${p.title} case study">
         <div class="flagship-top">
           <span class="flagship-pill">${p.badgeText}</span>
           <div class="project-links">
             <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link" data-stop-modal>
-              ${GITHUB_SVG} GitHub
+              ${GITHUB_SVG} <span>GitHub</span>
             </a>
             ${
               p.live
-                ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} Live</a>`
+                ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} <span>Live</span></a>`
                 : ''
             }
             ${
               p.video
-                ? `<a href="${p.video}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} Video</a>`
+                ? `<a href="${p.video}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} <span>Video</span></a>`
                 : ''
             }
           </div>
@@ -401,11 +489,11 @@ function renderFlagships() {
             .join('')}
         </div>
         <div class="project-tech">
-          ${p.tech.slice(0, 7).map((t) => `<span>${t}</span>`).join('')}
+          ${p.tech.slice(0, 6).map((t) => `<span>${t}</span>`).join('')}
         </div>
         <div class="project-footer">
           <span class="project-badge ${p.category}">${p.categoryLabel}</span>
-          <span class="details-hint">Inspect Architecture →</span>
+          <span class="details-hint">Architecture →</span>
         </div>
       </article>
     `
@@ -413,23 +501,23 @@ function renderFlagships() {
     .join('');
 }
 
-// ─── RENDER ALL PROJECTS GRID (NO DUPLICATION) ───────────
-function renderProjects(filter, query) {
+function renderProjects(filter, query, sortMode) {
   const grid = document.getElementById('projects-grid');
   const empty = document.getElementById('projects-empty');
   const featuredWrap = document.getElementById('featured-wrap');
   const heading = document.getElementById('catalog-heading');
+  const countPill = document.getElementById('result-count-pill');
   if (!grid) return;
 
   const q = query.trim().toLowerCase();
-  const isDefaultAll = filter === 'all' && !q;
+  const isDefaultFeatured = filter === 'all' && !q && sortMode === 'featured';
 
   if (featuredWrap) {
-    featuredWrap.classList.toggle('hidden', !isDefaultAll);
+    featuredWrap.classList.toggle('hidden', !isDefaultFeatured);
   }
 
-  const pool = isDefaultAll ? PROJECTS.filter((p) => !p.flagship) : PROJECTS;
-  const filtered = pool.filter((p) => {
+  let list = isDefaultFeatured ? PROJECTS.filter((p) => !p.flagship) : [...PROJECTS];
+  list = list.filter((p) => {
     const matchCat = filter === 'all' || p.category === filter;
     const matchQuery =
       !q ||
@@ -440,63 +528,62 @@ function renderProjects(filter, query) {
     return matchCat && matchQuery;
   });
 
+  if (sortMode === 'recent') {
+    list.sort((a, b) => (a.pushedAt < b.pushedAt ? 1 : -1));
+  }
+
+  currentVisibleIds = isDefaultFeatured ? PROJECTS.map((p) => p.id) : list.map((p) => p.id);
+
   if (heading) {
-    if (isDefaultAll) {
-      heading.textContent = `More Repositories (${filtered.length})`;
-    } else if (q) {
-      heading.textContent = `Search Results (${filtered.length})`;
-    } else {
+    if (isDefaultFeatured) heading.textContent = `More Repositories (${list.length})`;
+    else if (q) heading.textContent = `Search Results (${list.length})`;
+    else if (sortMode === 'recent' && filter === 'all') heading.textContent = `All Repositories — Most Recent (${list.length})`;
+    else {
       const labels = {
         'ai-ml': 'AI & ML Projects',
         fullstack: 'Full-Stack & Cloud Projects',
         'cv-3d': 'Vision & 3D Projects',
       };
-      heading.textContent = `${labels[filter] || 'Projects'} (${filtered.length})`;
+      heading.textContent = `${labels[filter] || 'Projects'} (${list.length})`;
     }
   }
 
-  if (filtered.length === 0) {
+  if (countPill) {
+    countPill.textContent = isDefaultFeatured ? `Showing 2 Flagships + ${list.length} Repos` : `Showing ${list.length} of ${PROJECTS.length}`;
+  }
+
+  if (list.length === 0) {
     grid.innerHTML = '';
     if (empty) empty.classList.remove('hidden');
     return;
   }
 
   if (empty) empty.classList.add('hidden');
-  grid.innerHTML = filtered
+  grid.innerHTML = list
     .map(
-      (p) => `
-      <article class="project-card" data-cat="${p.category}" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.title}">
-        <div class="project-card-inner">
-          <div class="project-header">
-            <span class="project-number">${p.number}</span>
-            <div class="project-links">
-              <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link" data-stop-modal>
-                ${GITHUB_SVG} GitHub
-              </a>
-              ${
-                p.live
-                  ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} Live</a>`
-                  : ''
-              }
-              ${
-                p.video
-                  ? `<a href="${p.video}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} Demo</a>`
-                  : ''
-              }
-            </div>
+      (p, idx) => `
+      <article class="project-card spotlight-card" data-project-id="${p.id}" data-cursor-label="Inspect" tabindex="0" role="button" aria-label="Open details for ${p.title}" style="animation: fade-in 0.35s var(--ease) ${Math.min(idx * 40, 280)}ms both">
+        <div class="project-header">
+          <span class="project-number">${p.number} · ${p.pushedAt.slice(0, 7)}</span>
+          <div class="project-links">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link" data-stop-modal>
+              ${GITHUB_SVG} <span>GitHub</span>
+            </a>
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} <span>Live</span></a>` : ''}
+            ${p.video ? `<a href="${p.video}" target="_blank" rel="noopener noreferrer" class="project-link live" data-stop-modal>${EXTERNAL_SVG} <span>Demo</span></a>` : ''}
           </div>
-          <h3 class="project-title">${p.title}</h3>
-          <p class="project-full-name">${p.subtitle}</p>
-          <span class="project-highlight-chip">${p.highlightChip}</span>
-          <p class="project-desc">${p.summary}</p>
-          <div class="project-tech">
-            ${p.tech.slice(0, 5).map((t) => `<span>${t}</span>`).join('')}
-            ${p.tech.length > 5 ? `<span>+${p.tech.length - 5}</span>` : ''}
-          </div>
-          <div class="project-footer">
-            <span class="project-badge ${p.category}">${p.categoryLabel}</span>
-            <span class="details-hint">Details →</span>
-          </div>
+        </div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-full-name">${p.subtitle}</p>
+        <span class="project-highlight-chip">${p.highlightChip}</span>
+        <p class="project-desc">${p.summary}</p>
+        <div class="project-tech">
+          ${p.tech.slice(0, 5).map((t) => `<span>${t}</span>`).join('')}
+          ${p.tech.length > 5 ? `<span>+${p.tech.length - 5}</span>` : ''}
+        </div>
+        <div class="project-footer">
+          <span class="project-badge ${p.category}">${p.categoryLabel}</span>
+          <span class="details-hint">Case Study →</span>
         </div>
       </article>
     `
@@ -506,33 +593,55 @@ function renderProjects(filter, query) {
   attachProjectInteractions();
 }
 
-// ─── FILTER & SEARCH EVENTS ───────────────────────────────
 function initProjectFilters() {
-  const pills = document.querySelectorAll('.filter-pill');
+  const segBtns = document.querySelectorAll('.seg-btn');
+  const sortBtns = document.querySelectorAll('.sort-btn');
   const search = document.getElementById('project-search');
-  let activeFilter = 'all';
+  const resetBtn = document.getElementById('reset-filters-btn');
 
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      pills.forEach((p) => {
-        p.classList.remove('active');
-        p.setAttribute('aria-selected', 'false');
+  let activeFilter = 'all';
+  let activeSort = 'featured';
+
+  const apply = () => renderProjects(activeFilter, search ? search.value : '', activeSort);
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      segBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
       });
-      pill.classList.add('active');
-      pill.setAttribute('aria-selected', 'true');
-      activeFilter = pill.dataset.filter || 'all';
-      renderProjects(activeFilter, search ? search.value : '');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activeFilter = btn.dataset.filter || 'all';
+      apply();
     });
   });
 
-  if (search) {
-    search.addEventListener('input', () => {
-      renderProjects(activeFilter, search.value);
+  sortBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sortBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSort = btn.dataset.sort || 'featured';
+      apply();
     });
-  }
+  });
+
+  search?.addEventListener('input', apply);
+
+  resetBtn?.addEventListener('click', () => {
+    activeFilter = 'all';
+    activeSort = 'featured';
+    if (search) search.value = '';
+    segBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === 0);
+      b.setAttribute('aria-selected', String(i === 0));
+    });
+    sortBtns.forEach((b, i) => b.classList.toggle('active', i === 0));
+    apply();
+  });
 }
 
-// ─── PROJECT CARD CLICKS & MODAL ──────────────────────────
+// ─── 5. MODAL (PROBLEM -> SOLUTION -> ARCHITECTURE -> IMPACT + FOCUS TRAP) ───
 function attachProjectInteractions() {
   document.querySelectorAll('[data-stop-modal]').forEach((link) => {
     link.addEventListener('click', (e) => e.stopPropagation());
@@ -552,29 +661,67 @@ function attachProjectInteractions() {
 function initModal() {
   const backdrop = document.getElementById('project-modal');
   const closeBtn = document.getElementById('modal-close');
+  const prevBtn = document.getElementById('modal-prev');
+  const nextBtn = document.getElementById('modal-next');
   if (!backdrop) return;
 
   closeBtn?.addEventListener('click', closeProjectModal);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeProjectModal();
   });
+
+  prevBtn?.addEventListener('click', () => stepModal(-1));
+  nextBtn?.addEventListener('click', () => stepModal(1));
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-      closeProjectModal();
-    }
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape') closeProjectModal();
+    if (e.key === 'ArrowLeft') stepModal(-1);
+    if (e.key === 'ArrowRight') stepModal(1);
+    if (e.key === 'Tab') trapModalFocus(e, backdrop);
   });
+
   attachProjectInteractions();
 }
 
-function openProjectModal(id) {
+function trapModalFocus(e, container) {
+  const focusables = container.querySelectorAll(
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  );
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function stepModal(dir) {
+  const list = currentVisibleIds.length ? currentVisibleIds : PROJECTS.map((p) => p.id);
+  activeModalIndex = (activeModalIndex + dir + list.length) % list.length;
+  openProjectModal(list[activeModalIndex], false);
+}
+
+function openProjectModal(id, saveFocus = true) {
   const project = PROJECTS.find((p) => p.id === id);
   const backdrop = document.getElementById('project-modal');
   if (!project || !backdrop) return;
 
+  if (saveFocus) lastFocusedElement = document.activeElement;
+  const idx = currentVisibleIds.indexOf(id);
+  activeModalIndex = idx >= 0 ? idx : 0;
+
   document.getElementById('modal-badge').textContent = `${project.number} · ${project.categoryLabel}`;
   document.getElementById('modal-title').textContent = project.title;
   document.getElementById('modal-subtitle').textContent = project.subtitle;
-  document.getElementById('modal-desc').textContent = project.summary;
+  document.getElementById('modal-problem').textContent = project.problem;
+  document.getElementById('modal-solution').textContent = project.solution;
+  document.getElementById('modal-architecture').textContent = project.architecture;
+  document.getElementById('modal-impact').textContent = project.impact;
 
   document.getElementById('modal-metrics').innerHTML = project.metrics
     .map(
@@ -586,23 +733,19 @@ function openProjectModal(id) {
     )
     .join('');
 
-  document.getElementById('modal-highlights-list').innerHTML = project.highlights
-    .map((h) => `<li>${h}</li>`)
-    .join('');
-
   document.getElementById('modal-tech-tags').innerHTML = project.tech.map((t) => `<span>${t}</span>`).join('');
 
   const linksHtml = [
-    `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${GITHUB_SVG} <span>View Source on GitHub</span></a>`,
+    `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${GITHUB_SVG} <span>GitHub</span></a>`,
   ];
   if (project.live) {
     linksHtml.push(
-      `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${EXTERNAL_SVG} <span>Open Live App</span></a>`
+      `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${EXTERNAL_SVG} <span>Live App</span></a>`
     );
   }
   if (project.video) {
     linksHtml.push(
-      `<a href="${project.video}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${EXTERNAL_SVG} <span>Watch Video Walkthrough</span></a>`
+      `<a href="${project.video}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${EXTERNAL_SVG} <span>Video Demo</span></a>`
     );
   }
   document.getElementById('modal-links').innerHTML = linksHtml.join('');
@@ -610,6 +753,7 @@ function openProjectModal(id) {
   backdrop.classList.add('open');
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  document.getElementById('modal-close')?.focus();
 }
 
 function closeProjectModal() {
@@ -618,12 +762,118 @@ function closeProjectModal() {
   backdrop.classList.remove('open');
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
 }
 
-// ─── THREE.JS BACKGROUND ──────────────────────────────────
+// ─── 6. CTRL+K COMMAND PALETTE ─────────────────────────────
+function initCommandPalette() {
+  const backdrop = document.getElementById('cmd-palette');
+  const trigger = document.getElementById('cmd-trigger');
+  const input = document.getElementById('cmd-input');
+  const listEl = document.getElementById('cmd-list');
+  if (!backdrop || !input || !listEl) return;
+
+  const commands = [
+    { label: 'Go to Home', type: 'Section', action: () => (location.hash = '#home') },
+    { label: 'Go to About & Coding Profiles', type: 'Section', action: () => (location.hash = '#about') },
+    { label: 'Go to Experience & Education', type: 'Section', action: () => (location.hash = '#experience') },
+    { label: 'Go to Projects (13)', type: 'Section', action: () => (location.hash = '#projects') },
+    { label: 'Go to Skills & Tech Stack', type: 'Section', action: () => (location.hash = '#skills') },
+    { label: 'Go to Achievements & Certifications', type: 'Section', action: () => (location.hash = '#achievements') },
+    { label: 'Go to Contact', type: 'Section', action: () => (location.hash = '#contact') },
+    { label: 'Toggle Dark / Light Theme', type: 'Action', action: () => document.getElementById('theme-toggle')?.click() },
+    { label: 'Copy Email (jayakrushna1622@gmail.com)', type: 'Action', action: () => document.getElementById('copy-email-btn')?.click() },
+    { label: 'Open Printable Resume', type: 'Action', action: () => (location.href = 'resume.html') },
+    ...PROJECTS.map((p) => ({
+      label: `Project: ${p.title} — ${p.subtitle}`,
+      type: 'Project',
+      action: () => openProjectModal(p.id),
+    })),
+  ];
+
+  let selectedIdx = 0;
+  let filtered = commands;
+
+  const renderList = (query = '') => {
+    const q = query.trim().toLowerCase();
+    filtered = commands.filter((c) => c.label.toLowerCase().includes(q) || c.type.toLowerCase().includes(q));
+    selectedIdx = 0;
+    listEl.innerHTML = filtered
+      .slice(0, 12)
+      .map(
+        (c, i) => `
+        <li class="cmd-item ${i === 0 ? 'selected' : ''}" role="option" data-cmd-idx="${i}">
+          <span>${c.label}</span>
+          <span class="cmd-type">${c.type}</span>
+        </li>`
+      )
+      .join('');
+
+    listEl.querySelectorAll('.cmd-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const idx = Number(item.dataset.cmdIdx);
+        closeCmd();
+        filtered[idx]?.action();
+      });
+    });
+  };
+
+  const openCmd = () => {
+    input.value = '';
+    renderList('');
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    setTimeout(() => input.focus(), 30);
+  };
+
+  const closeCmd = () => {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  };
+
+  trigger?.addEventListener('click', openCmd);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeCmd();
+  });
+
+  input.addEventListener('input', () => renderList(input.value));
+
+  input.addEventListener('keydown', (e) => {
+    const items = listEl.querySelectorAll('.cmd-item');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx + 1) % items.length;
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx - 1 + items.length) % items.length;
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      closeCmd();
+      filtered[selectedIdx]?.action();
+      return;
+    }
+    items.forEach((el, i) => el.classList.toggle('selected', i === selectedIdx));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (backdrop.classList.contains('open')) closeCmd();
+      else openCmd();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeCmd();
+    }
+  });
+}
+
+// ─── 7. THREE.JS INTERACTIVE CONSTELLATION BACKGROUND ──────
 function initThree() {
   const canvas = document.getElementById('bg-canvas');
   if (!window.THREE || !canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let renderer;
   try {
@@ -637,88 +887,134 @@ function initThree() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1000);
-  camera.position.z = 90;
+  camera.position.z = 95;
 
-  function makeTex(rgba) {
-    const s = 64;
-    const cv = document.createElement('canvas');
-    cv.width = cv.height = s;
-    const ctx = cv.getContext('2d');
-    const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-    g.addColorStop(0, rgba.replace('1)', '1)'));
-    g.addColorStop(0.4, rgba.replace('1)', '0.48)'));
-    g.addColorStop(1, rgba.replace('1)', '0)'));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, s, s);
-    return new THREE.CanvasTexture(cv);
+  const isMobile = innerWidth < 768;
+  const count = isMobile ? 48 : 95;
+  const maxDist = isMobile ? 24 : 28;
+
+  const positions = new Float32Array(count * 3);
+  const velocities = [];
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 180;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 120;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    velocities.push({
+      vx: (Math.random() - 0.5) * 0.055,
+      vy: (Math.random() - 0.5) * 0.055,
+      vz: (Math.random() - 0.5) * 0.03,
+    });
   }
 
-  const groups = [
-    { hex: 0x8b5cf6, rgba: 'rgba(139,92,246,1)', n: 240, sz: 2.2 },
-    { hex: 0x06b6d4, rgba: 'rgba(6,182,212,1)', n: 180, sz: 2.0 },
-    { hex: 0xec4899, rgba: 'rgba(236,72,153,1)', n: 110, sz: 1.8 },
-    { hex: 0xfafafa, rgba: 'rgba(250,250,250,1)', n: 90, sz: 1.3 },
-  ];
-
-  const meshes = groups.map(({ hex, rgba, n, sz }) => {
-    const pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 330;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 330;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 200;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const mat = new THREE.PointsMaterial({
-      size: sz,
-      map: makeTex(rgba),
-      color: hex,
-      transparent: true,
-      opacity: 0.36,
-      depthWrite: false,
-      sizeAttenuation: true,
-      alphaTest: 0.01,
-    });
-    const mesh = new THREE.Points(geo, mat);
-    scene.add(mesh);
-    return { mesh, mat, spd: 0.00012 + Math.random() * 0.00016 };
+  const ptGeo = new THREE.BufferGeometry();
+  ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const ptMat = new THREE.PointsMaterial({
+    size: isMobile ? 2.0 : 2.3,
+    color: 0x8b5cf6,
+    transparent: true,
+    opacity: 0.65,
   });
+  const points = new THREE.Points(ptGeo, ptMat);
+  scene.add(points);
 
-  let tx = 0;
-  let ty = 0;
+  const maxLines = (count * (count - 1)) / 2;
+  const linePos = new Float32Array(maxLines * 6);
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+  lineGeo.setDrawRange(0, 0);
+  const lineMat = new THREE.LineBasicMaterial({
+    color: 0x06b6d4,
+    transparent: true,
+    opacity: 0.16,
+  });
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  threeUpdateTheme = (theme) => {
+    ptMat.color.setHex(theme === 'light' ? 0x6d28d9 : 0x8b5cf6);
+    lineMat.color.setHex(theme === 'light' ? 0x0284c7 : 0x06b6d4);
+    lineMat.opacity = theme === 'light' ? 0.12 : 0.16;
+  };
+  threeUpdateTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  let mx = 0;
+  let my = 0;
   addEventListener('mousemove', (e) => {
-    tx = (e.clientX / innerWidth - 0.5) * 0.12;
-    ty = (e.clientY / innerHeight - 0.5) * 0.12;
+    mx = ((e.clientX / innerWidth) - 0.5) * 12;
+    my = -((e.clientY / innerHeight) - 0.5) * 10;
   });
+
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight);
   });
 
-  let f = 0;
-  (function animate() {
-    requestAnimationFrame(animate);
-    f++;
-    meshes.forEach(({ mesh, mat, spd }, i) => {
-      mesh.rotation.y += spd;
-      mesh.rotation.x += spd * 0.4;
-      mat.opacity = (i === 3 ? 0.14 : 0.3) + 0.06 * Math.sin(f * 0.008 + i);
-    });
-    camera.position.x += (tx * 12 - camera.position.x) * 0.014;
-    camera.position.y += (-ty * 12 - camera.position.y) * 0.014;
+  let animId = null;
+  let paused = document.hidden;
+
+  function animate() {
+    if (paused) return;
+    animId = requestAnimationFrame(animate);
+
+    const pos = ptGeo.attributes.position.array;
+    for (let i = 0; i < count; i++) {
+      const ix = i * 3;
+      pos[ix] += velocities[i].vx;
+      pos[ix + 1] += velocities[i].vy;
+      pos[ix + 2] += velocities[i].vz;
+      if (Math.abs(pos[ix]) > 95) velocities[i].vx *= -1;
+      if (Math.abs(pos[ix + 1]) > 65) velocities[i].vy *= -1;
+      if (Math.abs(pos[ix + 2]) > 35) velocities[i].vz *= -1;
+    }
+    ptGeo.attributes.position.needsUpdate = true;
+
+    let ptr = 0;
+    let lineCount = 0;
+    for (let i = 0; i < count; i++) {
+      for (let j = i + 1; j < count; j++) {
+        const dx = pos[i * 3] - pos[j * 3];
+        const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
+        const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
+        if (dx * dx + dy * dy + dz * dz < maxDist * maxDist) {
+          linePos[ptr++] = pos[i * 3];
+          linePos[ptr++] = pos[i * 3 + 1];
+          linePos[ptr++] = pos[i * 3 + 2];
+          linePos[ptr++] = pos[j * 3];
+          linePos[ptr++] = pos[j * 3 + 1];
+          linePos[ptr++] = pos[j * 3 + 2];
+          lineCount += 2;
+        }
+      }
+    }
+    lineGeo.setDrawRange(0, lineCount);
+    lineGeo.attributes.position.needsUpdate = true;
+
+    camera.position.x += (mx - camera.position.x) * 0.02;
+    camera.position.y += (my - camera.position.y) * 0.02;
     camera.lookAt(scene.position);
     renderer.render(scene, camera);
-  })();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (!paused) animate();
+    else if (animId) cancelAnimationFrame(animId);
+  });
+
+  if (!paused) animate();
 }
 
-// ─── CURSOR ───────────────────────────────────────────────
+// ─── 8. MAGNETIC CURSOR & BUTTONS & SPOTLIGHTS ─────────────
 function initCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dot = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
+  const label = document.getElementById('cursor-label');
   if (!dot || !ring) return;
 
+  document.body.classList.add('custom-cursor-active');
   let mx = 0;
   let my = 0;
   let rx = 0;
@@ -732,27 +1028,59 @@ function initCursor() {
   });
 
   (function tr() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
     ring.style.left = rx + 'px';
     ring.style.top = ry + 'px';
     requestAnimationFrame(tr);
   })();
 
   document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('a, button, .project-card, .flagship-card, .filter-pill, .contact-card')) {
+    const labeled = e.target.closest('[data-cursor-label]');
+    const interactive = e.target.closest('a, button, .spotlight-card');
+    if (labeled && label) {
+      label.textContent = labeled.dataset.cursorLabel || '';
+      ring.classList.add('has-label');
+      ring.classList.remove('hovered');
+    } else if (interactive) {
+      ring.classList.remove('has-label');
       ring.classList.add('hovered');
     } else {
-      ring.classList.remove('hovered');
+      ring.classList.remove('has-label', 'hovered');
     }
   });
 }
 
-// ─── NAVBAR & SCROLL PROGRESS ─────────────────────────────
+function initMagneticButtons() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.18;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+function initSpotlights() {
+  document.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.spotlight-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+}
+
+// ─── 9. NAVBAR, PROGRESS, HAMBURGER & ACTIVE NAV ───────────
 function initNavbar() {
   const nav = document.getElementById('navbar');
   if (!nav) return;
-  const update = () => nav.classList.toggle('scrolled', scrollY > 40);
+  const update = () => nav.classList.toggle('scrolled', scrollY > 36);
   update();
   addEventListener('scroll', update, { passive: true });
 }
@@ -768,39 +1096,57 @@ function initScrollProgress() {
   addEventListener('scroll', update, { passive: true });
 }
 
-// ─── HAMBURGER ────────────────────────────────────────────
 function initHamburger() {
   const btn = document.getElementById('hamburger');
   const links = document.getElementById('nav-links');
+  const backdrop = document.getElementById('nav-backdrop');
   if (!btn || !links) return;
-  btn.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
+
+  const setOpen = (open) => {
+    links.classList.toggle('open', open);
     btn.classList.toggle('active', open);
+    backdrop?.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
-  });
-  document.querySelectorAll('.nav-link').forEach((l) =>
-    l.addEventListener('click', () => {
-      links.classList.remove('open');
-      btn.classList.remove('active');
-      btn.setAttribute('aria-expanded', 'false');
-    })
-  );
+  };
+
+  btn.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  backdrop?.addEventListener('click', () => setOpen(false));
+  document.querySelectorAll('.nav-link').forEach((l) => l.addEventListener('click', () => setOpen(false)));
 }
 
-// ─── TYPED TEXT ───────────────────────────────────────────
+function initActiveNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+
+  const navObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.remove('active'));
+          document.querySelector(`.nav-link[href="#${e.target.id}"]`)?.classList.add('active');
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -45% 0px' }
+  );
+  sections.forEach((s) => navObs.observe(s));
+}
+
+// ─── 10. TYPED ROLES, REVEALS, COUNTERS, TILT, TIMELINE, CGPA ───
 function initTyped() {
   const el = document.getElementById('typed-text');
   if (!el) return;
   const phrases = [
     'Production Full-Stack Platforms',
+    'AWS Cloud Architectures',
     'LightGBM & MLOps Pipelines',
-    'AI Computer Vision Systems',
+    'Computer Vision Models',
     'Constraint-Based Schedulers',
-    'Cloud-Native AWS Apps',
   ];
   let pi = 0;
-  let ci = 0;
-  let del = false;
+  let ci = phrases[0].length;
+  let del = true;
 
   function run() {
     const cur = phrases[pi];
@@ -808,7 +1154,7 @@ function initTyped() {
       el.textContent = cur.slice(0, ++ci);
       if (ci === cur.length) {
         del = true;
-        return setTimeout(run, 1800);
+        return setTimeout(run, 2100);
       }
     } else {
       el.textContent = cur.slice(0, --ci);
@@ -818,12 +1164,11 @@ function initTyped() {
         return setTimeout(run, 350);
       }
     }
-    setTimeout(run, del ? 42 : 68);
+    setTimeout(run, del ? 36 : 62);
   }
-  run();
+  setTimeout(run, 2000);
 }
 
-// ─── SCROLL REVEAL ────────────────────────────────────────
 function initReveal() {
   const els = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
   if (!('IntersectionObserver' in window)) {
@@ -842,14 +1187,10 @@ function initReveal() {
     },
     { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
   );
-
   els.forEach((el) => obs.observe(el));
-
-  // Ensure hero elements are immediately visible even before scroll
   document.querySelectorAll('.hero .reveal-up').forEach((el) => el.classList.add('visible'));
 }
 
-// ─── STAT COUNTERS ────────────────────────────────────────
 function initCounters() {
   const stats = document.querySelectorAll('.stat-num');
   if (!stats.length) return;
@@ -858,7 +1199,7 @@ function initCounters() {
     const target = parseFloat(el.dataset.count || '0');
     const dec = el.dataset.decimal || '';
     const suffix = el.dataset.suffix || '';
-    const dur = 1400;
+    const dur = 1200;
     const t0 = performance.now();
 
     function tick(now) {
@@ -884,50 +1225,113 @@ function initCounters() {
         obs.unobserve(e.target);
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.3 }
   );
   stats.forEach((el) => obs.observe(el));
 }
 
-// ─── 3D TILT ──────────────────────────────────────────────
 function initTilt() {
   const card = document.getElementById('card-3d');
   const inner = card?.querySelector('.card-3d-inner');
-  if (card && inner) {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const rotX = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 12;
-      const rotY = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 12;
-      inner.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      inner.style.transform = 'rotateX(0) rotateY(0) scale(1)';
-    });
-  }
+  if (!card || !inner) return;
+
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const rotX = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 10;
+    const rotY = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 10;
+    inner.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    inner.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+  });
 }
 
-// ─── ACTIVE NAV ───────────────────────────────────────────
-function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const links = document.querySelectorAll('.nav-link');
-  if (!sections.length || !('IntersectionObserver' in window)) return;
+function initTimelineProgress() {
+  const timeline = document.getElementById('exp-timeline');
+  const progress = document.getElementById('timeline-progress');
+  if (!timeline || !progress) return;
 
-  const navObs = new IntersectionObserver(
+  const update = () => {
+    const rect = timeline.getBoundingClientRect();
+    const viewMid = innerHeight * 0.65;
+    const pct = Math.max(0, Math.min(100, ((viewMid - rect.top) / rect.height) * 100));
+    progress.style.height = `${pct}%`;
+  };
+  update();
+  addEventListener('scroll', update, { passive: true });
+}
+
+function initCGPARing() {
+  const ring = document.getElementById('cgpa-ring-circle');
+  if (!ring) return;
+
+  const circumference = 2 * Math.PI * 42; // 263.89
+  const pct = parseFloat(ring.dataset.percent || '90.8');
+  const targetOffset = circumference * (1 - pct / 100);
+
+  if (!('IntersectionObserver' in window)) {
+    ring.style.strokeDashoffset = String(targetOffset);
+    return;
+  }
+
+  const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          links.forEach((l) => l.classList.remove('active'));
-          const m = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
-          if (m) m.classList.add('active');
+          ring.style.strokeDashoffset = String(targetOffset);
+          obs.unobserve(ring);
         }
       });
     },
-    { rootMargin: '-40% 0px -45% 0px' }
+    { threshold: 0.4 }
   );
-  sections.forEach((s) => navObs.observe(s));
+  obs.observe(ring);
 }
 
-// ─── COPY BUTTONS & TOAST ─────────────────────────────────
+// ─── 11. ASYNC CONTACT FORM & EMAIL COPY ───────────────────
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('form-submit-btn');
+  if (!form || !statusEl || !submitBtn) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.className = 'form-status';
+
+    if (!form.checkValidity()) {
+      statusEl.textContent = 'Please fill in your name, a valid email, and at least 10 characters.';
+      statusEl.classList.add('error');
+      form.reportValidity();
+      return;
+    }
+
+    const originalHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending...</span>';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/jayakrushna1622@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      statusEl.textContent = 'Message sent! Thank you for reaching out — I will reply shortly.';
+      statusEl.classList.add('success');
+      form.reset();
+      showToast('Message delivered');
+    } catch {
+      statusEl.textContent = 'Could not send directly. Please email jayakrushna1622@gmail.com directly.';
+      statusEl.classList.add('error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHtml;
+    }
+  });
+}
+
 function initCopyButtons() {
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -950,5 +1354,5 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
 }
