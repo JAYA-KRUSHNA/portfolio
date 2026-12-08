@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Jayanthi Jaya Krushna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #080912;
+            color: #111827;
+            padding: 2rem 1.25rem 4rem;
+            line-height: 1.55;
+        }
+        .toolbar {
+            max-width: 820px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f1f5f9;
+            transition: all 0.2s;
+        }
+        .toolbar-btn:hover { background: rgba(255, 255, 255, 0.12); }
+        .toolbar-btn.primary {
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            border-color: transparent;
+            color: #fff;
+        }
+        .sheet {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2.75rem 3rem;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1.5px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
+        }
+        .header-links {
+            font-size: 0.88rem;
+            color: #374151;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.9rem;
+        }
+        .header-links a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .header-links a:hover { text-decoration: underline; }
+        section { margin-bottom: 1.25rem; }
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0f172a;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 0.25rem;
+            margin-bottom: 0.65rem;
+        }
+        p, li { font-size: 0.89rem; color: #1f2937; }
+        .row-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .item-title { font-weight: 700; color: #0f172a; font-size: 0.93rem; }
+        .item-sub { color: #374151; font-size: 0.88rem; }
+        .item-meta { font-size: 0.86rem; font-weight: 600; color: #1f2937; white-space: nowrap; }
+        .project-block { margin-bottom: 0.85rem; }
+        .project-head { font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .project-head a { color: #2563eb; text-decoration: none; font-weight: 600; }
+        ul { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.25rem; }
+        .skills-list { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.89rem; }
+        .skills-list strong { color: #0f172a; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .toolbar { display: none; }
+            .sheet { box-shadow: none; padding: 0.4in 0.5in; max-width: 100%; border-radius: 0; }
+        }
+        @media (max-width: 640px) {
+            .sheet { padding: 1.5rem 1.25rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <a href="index.html" class="toolbar-btn">← Back to Portfolio</a>
+        <button type="button" class="toolbar-btn primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main class="sheet">
+        <header class="header">
+            <h1>JAYANTHI JAYA KRUSHNA</h1>
+            <div class="header-links">
+                <span>Email: <a href="mailto:jayakrushna1622@gmail.com">jayakrushna1622@gmail.com</a></span>
+                <span>|</span>
+                <a href="https://linkedin.com/in/jaya-krushna-jayanthi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span>|</span>
+                <a href="https://github.com/JAYA-KRUSHNA" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span>|</span>
+                <a href="https://jaya-krushna.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Summary</h2>
+            <p>
+                Computer Science (Data Science) undergraduate with a strong foundation in Java, Machine Learning, and
+                Data Structures &amp; Algorithms, and hands-on experience building full-stack software. Shipped
+                production platforms adopted by 4,000+ users, including role-based access systems, automated data
+                pipelines, and constraint-based scheduling engines. UiPath- and Salesforce-certified, with a track
+                record of leading technical communities and winning 10+ coding competitions and hackathons.
+            </p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="row-between">
+                <span class="item-title">B.Tech in Computer Science and Engineering (Data Science)</span>
+                <span class="item-meta">2023 – 2027</span>
+            </div>
+            <div class="row-between">
+                <span class="item-sub">Rajeev Gandhi Memorial College of Engineering and Technology, Nandyal</span>
+                <span class="item-meta">CGPA: 9.08</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+
+            <div class="project-block">
+                <div class="project-head">
+                    <strong>Advitiyans — Student Performance &amp; Placement Tracker</strong> |
+                    <em>React, TypeScript, Node.js, PostgreSQL, AWS Cognito</em> |
+                    <a href="https://github.com/JAYA-KRUSHNA/Advitiyans" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                    <a href="https://d1r0k8fn16z5du.cloudfront.net/#/" target="_blank" rel="noopener noreferrer">Live</a>
+                </div>
+                <ul>
+                    <li>Built a full-stack academic platform used by 4,000+ students and 100+ faculty with multi-role access control.</li>
+                    <li>Automated LeetCode and GitHub sync with a rolling cron strategy for large-scale daily data refresh.</li>
+                    <li>Developed HOD dashboards with live CGPA analytics, placement filters, and department-scoped reporting.</li>
+                </ul>
+            </div>
+
+            <div class="project-block">
+                <div class="project-head">
+                    <strong>GateGuard AI — Intelligent Gateway Health Monitoring &amp; Predictive Maintenance System</strong> |
+                    <em>Python, LightGBM, Scikit-learn, Pandas, NumPy, SciPy, Plotly, Docker, GitHub Actions, Pytest</em> |
+                    <a href="https://github.com/JAYA-KRUSHNA/LPDG" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+                <ul>
+                    <li>Developed a LightGBM failure-prediction model on 1.4M+ telemetry records with 68 features, achieving 0.888 AUC-ROC.</li>
+                    <li>Implemented an end-to-end MLOps pipeline with experiment tracking, drift detection, versioning, and rollback.</li>
+                    <li>Built a Plotly health dashboard that detects 67% more failures than the 3-Sigma baseline and cuts costs by €2,400.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Internships</h2>
+            <div class="row-between" style="margin-bottom: 0.25rem;">
+                <span class="item-title">
+                    Data Visualization Intern | Infosys Springboard 7.0 |
+                    <a href="https://github.com/JAYA-KRUSHNA/government-subsidy" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none;">GitHub</a>
+                </span>
+                <span class="item-meta">Jul 2026 – Sep 2026</span>
+            </div>
+            <ul>
+                <li>Worked with data visualization tools such as Matplotlib and Tableau to build the Digital Subsidy System, gaining hands-on experience on a real-world project.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-list">
+                <div><strong>Languages:</strong> Java, Python, C, TypeScript, JavaScript, SQL</div>
+                <div><strong>Core Concepts:</strong> Data Structures &amp; Algorithms (DSA)</div>
+                <div><strong>Machine Learning:</strong> LightGBM, Scikit-learn, TensorFlow, Pandas, NumPy, SciPy, Plotly, Matplotlib</div>
+                <div><strong>Frontend:</strong> React, Next.js, Tailwind CSS, HTML, CSS, Three.js</div>
+                <div><strong>Backend &amp; Databases:</strong> Node.js, FastAPI, Flask, Spring Boot, PostgreSQL, MySQL, SQLite, Supabase</div>
+                <div><strong>Tools &amp; Cloud:</strong> AWS (Cognito, Lambda, RDS, CDK), Docker, GitHub Actions, Pytest, Git, GitHub, VS Code</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            <ul>
+                <li>UiPath Automation Developer Associate Training</li>
+                <li>Salesforce Agentforce Specialist</li>
+                <li>DataCamp – Data Analyst</li>
+            </ul>
+        </section>
+
+        <section style="margin-bottom: 0;">
+            <h2>Achievements</h2>
+            <ul>
+                <li>Club Lead, Yuga Spark Hackathon Club — Organized and managed college-level hackathons.</li>
+                <li>Community Lead, SOCH (Students Open Conversation Hub).</li>
+                <li>Won 2 24-hour hackathons.</li>
+                <li>Winner of 10+ coding competitions.</li>
+                <li>Selected for the final round in the IIC Regional Meet.</li>
+                <li>National-level Abacus Championship winner ×2.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>
